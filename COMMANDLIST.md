@@ -155,6 +155,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `M-\` | `delete-horizontal-space` | Delete all spaces and tabs around point (with a prefix argument, only those before point) | カーソル前後の空白（半角/タブ）をすべて削除します（前置引数を付けると手前だけ） |
 | `M-x` | `delete-trailing-whitespace` | Delete trailing whitespace in buffer | バッファ全体の行末の空白を削除します |
 | `M-x` | `delete-trailing-whitespace-region` | Delete trailing whitespace in region | 選択範囲の行末の空白を削除します |
+| `M-x` | `insert-datetime` | Insert the current date and time at the cursor in the mode line clock's format (`set-display-datetime-format`), even when the clock is hidden; with a prefix argument, ask for the format (see [DateTime Format Tokens](#datetime-format-tokens--日時フォーマットトークン)) | 現在の日時を、モードラインの時計と同じ書式（`set-display-datetime-format`）でカーソル位置に挿入します。時計を表示していなくても使えます。前置引数を付けると書式を尋ねます（[DateTime Format Tokens](#datetime-format-tokens--日時フォーマットトークン) 参照） |
 
 ### Kill & Yank / キルとヤンク
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
@@ -406,6 +407,8 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
 | `C-\` | `toggle-input-method` | Toggle Japanese input on or off: the Windows IME, or the bundled Mozc when the input method is `mozc`. While Mozc is composing, commit and turn it off | 日本語入力の ON/OFF を切り替えます（Windows の IME、入力方式が `mozc` なら同梱の Mozc）。Mozc で変換中なら確定して OFF にします |
+| `M-x` | `mozc-reconvert` | Convert the selected text (one line, up to 256 characters) again with the bundled Mozc and show it as a conversion to pick another candidate from. `RET` commits the candidate (one undo brings the original back), `C-g` puts the original text back. Mozc turns on, as other IMEs do when they reconvert. While Mozc is on, `変換` on a selection does the same (半角/全角 and the other keys still turn it off) | 選択した文字列（1 行の中、256 文字まで）を同梱の Mozc で変換し直し、変換中の状態にして別の候補を選べるようにします。`RET` で候補を確定（undo 1 回で元の文字列に戻ります）、`C-g` で元の文字列に戻します。ほかの IME の再変換と同じく Mozc は ON になります。Mozc が ON のときは、選択して `変換` キーを押しても同じです（半角/全角 などのキーは今までどおり OFF） |
+| `C-Backspace` | `mozc-undo-commit` | Right after committing with the bundled Mozc, take the committed text back to its conversion to pick again (Mozc also forgets what it learned from it). `RET` commits the new choice, `C-g` puts the committed text back, and one undo after `RET` brings the first commit back. Only while Mozc is on and before the cursor or the text changes; otherwise, and with a prefix argument, it kills the word backward, as `C-<backspace>` does in Emacs (`backward-kill-word`) | 同梱の Mozc で確定した直後に、確定した文字列を変換中の状態に戻して選び直せるようにします（その確定で覚えた学習も取り消します）。`RET` で選び直したものを確定、`C-g` で確定していた文字列に戻します。`RET` の後の undo 1 回で最初の確定に戻ります。Mozc が ON で、確定の後にカーソルも本文も変わっていないときだけ取り消し、それ以外と前置引数つきのときは Emacs の `C-<backspace>` と同じく前の単語をキルします（`backward-kill-word`） |
 | `M-x` | `mozc-restart` | Restart the bundled Mozc after it failed and fell back to the Windows IME | 失敗して Windows の IME に切り替わった同梱の Mozc を起動し直します |
 | `M-x` | `mozc-user-dict-add` | Add a word to the bundled Mozc user dictionary, asking for its reading, part of speech and comment (the selected text becomes the default word) | 同梱の Mozc のユーザー辞書に単語を登録します。よみ・品詞・コメントを尋ねます（選択中の文字列が単語の既定値） |
 | `M-x` | `mozc-user-dict-list` | List the words of the Mozc user dictionary in a `*Mozc User Dictionary*` buffer (`a` adds, `e` edits and `d` deletes the word on the line, `i` imports, `g` refreshes, `n` / `p` move between words, `q` closes) | Mozc のユーザー辞書の単語を `*Mozc User Dictionary*` バッファに一覧します（`a` 登録、`e` その行の単語を書き換え、`d` 削除、`i` 取り込み、`g` 再読込、`n` / `p` 単語の行を移動、`q` 閉じる） |
@@ -466,8 +469,8 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 ### Search & Replace / 検索と置換
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
-| `C-s` | `isearch-forward` | Incremental search forward (Supports `C-'` to trigger Avy jump) | 前方インクリメンタル検索を開始します (`C-'` で Avy ジャンプへ移行可能) |
-| `C-r` | `isearch-backward` | Incremental search backward (Supports `C-'` to trigger Avy jump) | 後方インクリメンタル検索を開始します (`C-'` で Avy ジャンプへ移行可能) |
+| `C-s` | `isearch-forward` | Incremental search forward; pressing it again after a failed search wraps to the top (Supports `C-'` to trigger Avy jump) | 前方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと先頭から探し直します (`C-'` で Avy ジャンプへ移行可能) |
+| `C-r` | `isearch-backward` | Incremental search backward; pressing it again after a failed search wraps to the bottom (Supports `C-'` to trigger Avy jump) | 後方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと末尾から探し直します (`C-'` で Avy ジャンプへ移行可能) |
 | `M-%` | `query-replace` | Interactive search and replace | 対話的な文字列置換（y/n/!/q）を実行します |
 | `M-s o` | `occur` | List every line in the current buffer matching a string into an `*Occur*` buffer (`Enter` jumps to the line under the cursor) | 現在のバッファ内で一致する行を `*Occur*` バッファに一覧表示します（`Enter` でカーソル行に対応する行へジャンプ） |
 | `M-s l` | `consult-line` | Narrow the buffer's lines live in the minibuffer and jump (space-separated AND search, `C-n`/`C-p` to move with live preview, `Enter` to jump, `C-g` to return, `C-'` to hand off to Avy; shows up to 300 candidates at a time; also works in Markdown / HTML / Text previews, where it scrolls the preview to the matching line) | バッファの行をミニバッファでライブ絞り込みしてジャンプします（空白区切りの AND 検索、`C-n`/`C-p` で候補移動＝その場でプレビュー、`Enter` で確定、`C-g` で元の位置に復帰、`C-'` で Avy へ移行。候補表示は一度に最大 300 件。Markdown / HTML / Text プレビューでも使えます＝該当行までプレビューをスクロールします） |
@@ -631,7 +634,7 @@ Keys inside the sidebar: / サイドバー内で使えるキー:
 ### Git
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
-| `C-c g` | `toggle-git-sidebar` | Toggle the Git (Source Control) Sidebar; when pinned, move the keyboard between it and the editor | Git（ソース管理）サイドバーを開閉します。ピン留め中はエディタとの間でキーボードを移します |
+| `C-c g` | `toggle-git-sidebar` | Toggle the Git (Source Control) Sidebar; when pinned, move the keyboard between it and the editor. Clicking the branch in a pane's mode line makes that pane active and does the same; while the sidebar is open for another pane it switches to the clicked pane instead of closing, and when pinned it always moves the keyboard to the sidebar | Git（ソース管理）サイドバーを開閉します。ピン留め中はエディタとの間でキーボードを移します。ペインのモードラインのブランチ名をクリックすると、そのペインをアクティブにして同じことをします。別のペインのために開いているときは閉じずにクリックしたペインへ切り替え、ピン留め中は常にサイドバーへキーボードを移します |
 
 Keys inside the sidebar: / サイドバー内で使えるキー:
 
@@ -794,6 +797,7 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Pin Workspace Sidebar | `toggle-workspace-sidebar-pin` / `set-workspace-sidebar-pin` / `get-workspace-sidebar-pin` | Keep the Workspace sidebar open beside the editor, also after a restart (off by default) | ワークスペースサイドバーをエディタの横に表示したままにする（再起動後も表示。デフォルト OFF） |
 | Pin Git Sidebar | `toggle-git-sidebar-pin` / `set-git-sidebar-pin` / `get-git-sidebar-pin` | Keep the Git sidebar open beside the editor, also after a restart (off by default) | Git サイドバーをエディタの横に表示したままにする（再起動後も表示。デフォルト OFF） |
 | Date & Time | `display-datetime-mode` / `set-display-datetime-format` / `get-display-datetime-format` | Date and time in the modeline, and its format (see [DateTime Format Tokens](#datetime-format-tokens--日時フォーマットトークン)) | モードラインの日時表示と、その書式（[DateTime Format Tokens](#datetime-format-tokens--日時フォーマットトークン) 参照） |
+| Git Branch | `toggle-show-git-branch` / `set-show-git-branch` / `get-show-git-branch` | The Git branch of the file in the mode line, read from `.git/HEAD` without running git (on by default; a detached HEAD shows as `HEAD@abc1234`) | モードラインにファイルの Git ブランチを表示（git を実行せず `.git/HEAD` を読みます。デフォルト ON。detached HEAD は `HEAD@abc1234` と表示） |
 | IME Indicator | `set-show-ime-indicator` / `get-show-ime-indicator` | IME state indicator (on/off/auto) | IME インジケータの表示（on/off/自動判定） |
 | Japanese Input Method | `set-japanese-input-method` / `get-japanese-input-method` | Japanese input through the Windows IME (`os`, default) or the bundled Mozc (`mozc`) | 日本語入力に Windows の IME（`os`、既定）と同梱の Mozc（`mozc`）のどちらを使うか |
 | Buffer Font | `set-font` / `get-font` | Font of the current buffer only | 現在のバッファだけに適用するフォント |
@@ -801,6 +805,8 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Font Size | `set-font-size` / `get-font-size` | Font size in points | フォントサイズ |
 | Tab Width | `set-tab-width` / `get-tab-width` | Number of columns a tab occupies | タブ 1 文字分の桁数 |
 | Wrap Column | `set-wrap-column` / `get-wrap-column` | Column that `fill-paragraph` and Auto Fill Mode wrap at | `fill-paragraph` や Auto Fill Mode が折り返す桁 |
+
+> Parts of the mode line can be clicked, without moving the focus away from the text: the encoding runs `set-encoding`, the line terminator `set-line-terminator`, the mode name `set-highlight-mode`, the Git branch `toggle-git-sidebar`, the input method (`あ` / `A`) `toggle-input-method`, and the position (`L:12 C:4`) `goto-line`. The command acts on the pane whose mode line was clicked. Hovering shows which command an item runs. / モードラインの一部はクリックできます（本文からフォーカスは移りません）。エンコーディングで `set-encoding`、改行コードで `set-line-terminator`、モード名で `set-highlight-mode`、Git のブランチで `toggle-git-sidebar`、入力方式（`あ` / `A`）で `toggle-input-method`、位置（`L:12 C:4`）で `goto-line` を実行します。コマンドはクリックしたモードラインのペインに効きます。マウスを乗せると、その項目が実行するコマンドが表示されます。
 
 ### Editing Behavior / 編集動作
 | Setting / 設定 | Commands / コマンド | Description (English) | 説明 (日本語) |
@@ -863,7 +869,7 @@ Each VFX style also has its own command and key: / 各スタイルには専用�
 
 ### DateTime Format Tokens / 日時フォーマットトークン
 
-Tokens accepted by `set-display-datetime-format`. / `set-display-datetime-format` で使用できるトークンの一覧です。
+Tokens accepted by `set-display-datetime-format` and `insert-datetime`. / `set-display-datetime-format` と `insert-datetime` で使用できるトークンの一覧です。
 
 | Token / トークン | Description / 説明 | Example / 例 |
 |:---|:---|:---|
@@ -882,6 +888,7 @@ Tokens accepted by `set-display-datetime-format`. / `set-display-datetime-format
 | `ss` | Second (00-59) / 秒 (00-59) | 08 |
 | `s` | Second (0-59) / 秒 (0-59) | 8 |
 | `a` | AM/PM | PM |
+| `[...]` | Text in brackets is printed as is / 角括弧の中はそのまま出力 | `YYYY[年]` → 2026年 |
 
 ## Integrations / 連携
 

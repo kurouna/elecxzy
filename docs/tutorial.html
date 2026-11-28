@@ -559,8 +559,8 @@ footer{
             <tbody>
               <tr><td><kbd>C-s</kbd></td><td class="desc">前方検索を開始</td></tr>
               <tr><td><kbd>C-r</kbd></td><td class="desc">後方検索を開始</td></tr>
-              <tr><td><kbd>C-s</kbd> (検索中)</td><td class="desc">次の一致へ</td></tr>
-              <tr><td><kbd>C-r</kbd> (検索中)</td><td class="desc">前の一致へ</td></tr>
+              <tr><td><kbd>C-s</kbd> (検索中)</td><td class="desc">次の一致へ (見つからなかったあとは先頭から探し直す)</td></tr>
+              <tr><td><kbd>C-r</kbd> (検索中)</td><td class="desc">前の一致へ (見つからなかったあとは末尾から探し直す)</td></tr>
               <tr><td><kbd>C-'</kbd> (検索中)</td><td class="desc">現在の検索クエリで Avy ジャンプへ移行</td></tr>
               <tr><td><kbd>Enter</kbd></td><td class="desc">検索を終了（その場に留まる）</td></tr>
               <tr><td><kbd>C-g</kbd></td><td class="desc">キャンセル（元の位置に戻る）</td></tr>
@@ -1115,6 +1115,7 @@ footer{
                 <tr><td><kbd>C-g</kbd></td><td class="desc">コマンドや操作を中断します</td></tr>
                 <tr><td><kbd>M-x delete-trailing-whitespace</kbd></td><td class="desc">バッファ全体の行末の空白を削除します</td></tr>
                 <tr><td><kbd>M-x delete-trailing-whitespace-region</kbd></td><td class="desc">選択範囲の行末の空白を削除します</td></tr>
+                <tr><td><kbd>M-x insert-datetime</kbd></td><td class="desc">現在の日時を、モードラインの時計と同じ書式でカーソル位置に挿入します（時計を表示していなくても使えます。前置引数で書式を尋ねます。<code>[...]</code> の中はそのまま出力）</td></tr>
                 <tr><td><kbd>M-x replace-string</kbd></td><td class="desc">現在位置から末尾まで文字列を置換します</td></tr>
                 <tr><td><kbd>M-x replace-string-buffer</kbd></td><td class="desc">バッファ全体の文字列を置換します</td></tr>
                 <tr><td><kbd>M-x replace-string-region</kbd></td><td class="desc">選択範囲内の文字列を置換します</td></tr>
@@ -1176,6 +1177,8 @@ footer{
                 <tr><td><kbd>M-x calc-binomial-region</kbd></td><td class="desc">2 数の二項係数を厳密に表示します（<code>C(100,50)</code> の 29 桁も丸めません）</td></tr>
                 <tr><td><kbd>M-x calc-mod-region</kbd></td><td class="desc">ミニバッファで尋ねた法で、各整数を最小非負剰余に書き換えます</td></tr>
                 <tr><td><kbd>C-\</kbd></td><td class="desc">日本語入力の ON/OFF を切り替えます（Windows の IME、入力方式が <code>mozc</code> なら同梱の Mozc。<kbd>M-x toggle-input-method</kbd> と同じ）</td></tr>
+                <tr><td><kbd>M-x mozc-reconvert</kbd></td><td class="desc">選択した文字列を同梱の Mozc で変換し直し、別の候補を選べるようにします（<kbd>C-g</kbd> で元の文字列に戻ります）。Mozc が ON なら、選択して <kbd>変換</kbd> キーを押しても同じです</td></tr>
+                <tr><td><kbd>C-Backspace</kbd></td><td class="desc">同梱の Mozc で確定した直後に、確定した文字列を変換中の状態に戻して選び直せるようにします（<kbd>C-g</kbd> で確定していた文字列に戻ります）。取り消せる確定が無いときは、前の単語をキルします</td></tr>
                 <tr><td><kbd>M-x mozc-restart</kbd></td><td class="desc">失敗して Windows の IME に切り替わった同梱の Mozc を起動し直します</td></tr>
                 <tr><td><kbd>M-x mozc-user-dict-add</kbd></td><td class="desc">同梱の Mozc のユーザー辞書に単語を登録します（よみ・品詞・コメントを尋ねます。選択中の文字列が単語の既定値）</td></tr>
                 <tr><td><kbd>M-x mozc-user-dict-list</kbd></td><td class="desc">ユーザー辞書の単語を一覧します（<kbd>a</kbd> 登録、<kbd>e</kbd> 書き換え、<kbd>d</kbd> 削除、<kbd>i</kbd> 取り込み、<kbd>g</kbd> 再読込、<kbd>q</kbd> 閉じる）</td></tr>
@@ -1249,8 +1252,8 @@ footer{
             <table class="cmd-table">
               <thead><tr><th>キー / コマンド</th><th>動作</th></tr></thead>
               <tbody>
-                <tr><td><kbd>C-s</kbd></td><td class="desc">前方インクリメンタル検索を開始します (`C-'` で Avy ジャンプへ移行可能)</td></tr>
-                <tr><td><kbd>C-r</kbd></td><td class="desc">後方インクリメンタル検索を開始します (`C-'` で Avy ジャンプへ移行可能)</td></tr>
+                <tr><td><kbd>C-s</kbd></td><td class="desc">前方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと先頭から探し直します (`C-'` で Avy ジャンプへ移行可能)</td></tr>
+                <tr><td><kbd>C-r</kbd></td><td class="desc">後方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと末尾から探し直します (`C-'` で Avy ジャンプへ移行可能)</td></tr>
                 <tr><td><kbd>M-%</kbd></td><td class="desc">対話的な文字列置換（y/n/!/q）を実行します</td></tr>
                 <tr><td><kbd>M-s o</kbd></td><td class="desc">現在のバッファ内で一致する行を <code>*Occur*</code> バッファに一覧表示します（<kbd>Enter</kbd> でカーソル行に対応する行へジャンプ）</td></tr>
                 <tr><td><kbd>M-s l</kbd></td><td class="desc">バッファの行をミニバッファでライブ絞り込みしてジャンプします（空白区切りの AND 検索。<kbd>C-n</kbd>/<kbd>C-p</kbd> で候補を移動するたびに本文をプレビュー、<kbd>Enter</kbd> で確定、<kbd>C-g</kbd> で元の位置へ復帰、<kbd>C-'</kbd> で Avy へ移行。候補表示は一度に最大 300 件）</td></tr>
@@ -1446,7 +1449,7 @@ footer{
             <table class="cmd-table">
               <thead><tr><th>キー / コマンド</th><th>動作</th></tr></thead>
               <tbody>
-                <tr><td><kbd>C-c g</kbd> / <kbd>M-x toggle-git-sidebar</kbd></td><td class="desc">Git（ソース管理）サイドバーを開閉します。ピン留め中はエディタとの間でキーボードを移します</td></tr>
+                <tr><td><kbd>C-c g</kbd> / <kbd>M-x toggle-git-sidebar</kbd></td><td class="desc">Git（ソース管理）サイドバーを開閉します。ピン留め中はエディタとの間でキーボードを移します。モードラインのブランチ名のクリックでも、そのペインをアクティブにして開閉します</td></tr>
                 <tr><td><kbd>s</kbd>（サイドバー内）</td><td class="desc">サイドバーをピン留め／解除します（差分は隣のウィンドウに表示されます）</td></tr>
                 <tr><td><kbd>Space</kbd> / <kbd>Tab</kbd> / <kbd>l</kbd> / <kbd>Right</kbd></td><td class="desc">セクション・コミットを展開、またはフォーカス中ファイルの差分をプレビュー（前後数行のコンパクト表示）します</td></tr>
                 <tr><td><kbd>Enter</kbd> / <kbd>f</kbd></td><td class="desc">セクション・コミットを展開、またはフォーカス中ファイルの差分をファイル全体（全行を文脈として）表示します</td></tr>
@@ -1755,6 +1758,9 @@ footer{
                 <tr><td><kbd>M-x toggle-git-sidebar-pin</kbd></td><td class="desc">Git サイドバーのピン留め（エディタの横に表示したままにする）を切り替えます</td></tr>
                 <tr><td><kbd>M-x set-git-sidebar-pin</kbd></td><td class="desc">Git サイドバーをピン留めするかどうかを設定します</td></tr>
                 <tr><td><kbd>M-x get-git-sidebar-pin</kbd></td><td class="desc">Git サイドバーがピン留めされているかを表示します</td></tr>
+                <tr><td><kbd>M-x toggle-show-git-branch</kbd></td><td class="desc">モードラインの Git ブランチ表示（<code>.git/HEAD</code> を読む。デフォルト ON）を切り替えます</td></tr>
+                <tr><td><kbd>M-x set-show-git-branch</kbd></td><td class="desc">モードラインに Git ブランチを表示するかを設定します</td></tr>
+                <tr><td><kbd>M-x get-show-git-branch</kbd></td><td class="desc">モードラインに Git ブランチを表示しているかを表示します</td></tr>
                 <tr><td><kbd>M-x set-display-datetime-format</kbd></td><td class="desc">日時表示のフォーマットを設定します</td></tr>
                 <tr><td><kbd>M-x set-clipboard-integration</kbd></td><td class="desc">OSクリップボード連携の有効・無効を設定します</td></tr>
                 <tr><td><kbd>M-x set-current-directory</kbd></td><td class="desc">カレントディレクトリを変更します</td></tr>
