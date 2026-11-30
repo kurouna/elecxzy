@@ -568,6 +568,7 @@ footer{
           </table>
         </div>
       </div>
+      <div class="note info"><span>💡</span><span>日本語を含むバッファでは、検索は <strong>migemo 風</strong>になります。<code>kisha</code> のように小文字のローマ字を打つと、きしゃ・キシャと、同梱の Mozc が変換する漢字（記者・汽車など）にも一致します。日本語入力の設定（Windows の IME / 同梱の Mozc）に依らず働き、問いに <code>Migemo I-search</code> と出ます。漢字を探すのは読みが 2 文字以上のときです（<code>ki</code> は き・キ だけ）。大文字を含めると今までどおりの文字列の検索です。<kbd>M-x toggle-migemo-search</kbd> で OFF にできます。</span></div>
       <div class="note info"><span>💡</span><span>検索中（isearch）に <kbd>C-'</kbd> を押すと、現在の検索クエリを引き継いだまま <strong>Avy ジャンプ</strong> へ移行できます。大量の検索結果の中から目的の場所へ数ストロークでジャンプしたい時に非常に便利です。</span></div>
       <div class="card">
         <div class="card-hd">置換</div>
@@ -581,6 +582,7 @@ footer{
               <tr><td><kbd>M-s o</kbd></td><td class="desc">バッファ内の一致行を <code>*Occur*</code> に一覧表示（<kbd>Enter</kbd> で該当行へジャンプ）</td></tr>
               <tr><td><kbd>M-s l</kbd></td><td class="desc">行をミニバッファでライブ絞り込み（<kbd>C-n</kbd>/<kbd>C-p</kbd> の移動に合わせて本文をプレビュー、<kbd>Enter</kbd> でジャンプ、<kbd>C-g</kbd> で元の位置へ復帰）</td></tr>
               <tr><td><kbd>M-x grep</kbd></td><td class="desc">ディレクトリ内の複数ファイルを横断検索（<kbd>Enter</kbd> で該当ファイル・行へジャンプ）</td></tr>
+              <tr><td><kbd>M-x diff</kbd></td><td class="desc">2 つのファイルを左右に並べて比較。フォルダを 2 つ指定すると違うファイルを一覧にする（<kbd>n</kbd>/<kbd>p</kbd> で差分を移動、<kbd>Enter</kbd> でその行を開く、<kbd>a</kbd>/<kbd>b</kbd> で差分をもう一方へコピー）</td></tr>
             </tbody>
           </table>
         </div>
@@ -947,6 +949,7 @@ footer{
               <tr><td><kbd>M-s o</kbd></td><td class="desc">バッファ内の一致行を一覧</td></tr>
               <tr><td><kbd>M-s l</kbd></td><td class="desc">行のライブ絞り込み＋プレビュージャンプ</td></tr>
               <tr><td><kbd>M-x grep</kbd></td><td class="desc">ディレクトリ横断検索</td></tr>
+              <tr><td><kbd>M-x diff</kbd></td><td class="desc">2 ファイルを左右に並べて比較</td></tr>
             </tbody>
           </table>
         </div>
@@ -1704,6 +1707,9 @@ footer{
                 <tr><td><kbd>M-x save-place-mode</kbd></td><td class="desc">ファイルを開き直したときに前回のカーソル位置へ戻すかを ON/OFF します（デフォルト ON）</td></tr>
                 <tr><td><kbd>M-x set-save-place-mode</kbd></td><td class="desc">Save Place Mode を on/off で設定します</td></tr>
                 <tr><td><kbd>M-x get-save-place-mode</kbd></td><td class="desc">Save Place Mode の状態を表示します</td></tr>
+                <tr><td><kbd>M-x toggle-migemo-search</kbd></td><td class="desc">isearch でローマ字をかな・漢字にも一致させるか (migemo 風。デフォルト ON) を切り替えます</td></tr>
+                <tr><td><kbd>M-x set-migemo-search</kbd></td><td class="desc">migemo 風の検索を on/off で設定します</td></tr>
+                <tr><td><kbd>M-x get-migemo-search</kbd></td><td class="desc">migemo 風の検索の状態を表示します</td></tr>
                 <tr><td><kbd>M-x electric-pair-mode</kbd></td><td class="desc">開き括弧やクォートを入力したとき閉じ文字を自動で挿入するか（選択範囲があればそれを囲む）を ON/OFF します（デフォルト OFF）</td></tr>
                 <tr><td><kbd>M-x set-electric-pair-mode</kbd></td><td class="desc">Electric Pair Mode を on/off で設定します</td></tr>
                 <tr><td><kbd>M-x get-electric-pair-mode</kbd></td><td class="desc">Electric Pair Mode の状態を表示します</td></tr>

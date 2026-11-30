@@ -23,6 +23,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
     - [Opening & Saving / 開く・保存](#opening--saving--開く・保存)
     - [Configuration Files / 設定ファイル](#configuration-files--設定ファイル)
     - [Recent Files & Bookmarks / 最近使ったファイル・ブックマーク](#recent-files--bookmarks--最近使ったファイル・ブックマーク)
+    - [Compare Files / ファイルの比較](#compare-files--ファイルの比較)
 - [Editing / 編集](#editing--編集)
     - [Inserting & Deleting / 挿入と削除](#inserting--deleting--挿入と削除)
     - [Kill & Yank / キルとヤンク](#kill--yank--キルとヤンク)
@@ -137,6 +138,32 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `M-x` | `bookmark-toggle` | Toggle bookmark for the current file | 現在開いているファイルのブックマーク をトグルします |
 
 > The keys available inside these sidebars are listed under [Sidebars](#sidebars--サイドバー). / これらのサイドバー内で使えるキーは [Sidebars](#sidebars--サイドバー) に記載しています。
+
+### Compare Files / ファイルの比較
+| Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
+|:---|:---|:---|:---|
+| `M-x` | `diff` | Compare two files side by side, coloring the lines and characters that differ (open files are compared with their unsaved changes); given two folders, list which files differ | 2 つのファイルを左右に並べて比較し、違う行と文字に色を付けます（開いているファイルは未保存の内容で比べます）。2 つのフォルダを指定すると、違うファイルを一覧にします |
+| `M-x` | `diff-buffers` | Compare two buffers side by side, unsaved changes included | 2 つのバッファを左右に並べて比較します（未保存の内容も含めて比べます） |
+| `M-x` | `diff-buffer-with-file` | Compare the current buffer with its file on disk | 今のバッファと、保存されているファイルを比較します |
+| `n` / `SPC` | `diff-next-difference` | Move to the next difference (in a diff buffer) | 次の差分へ移ります（比較画面にて） |
+| `p` / `DEL` | `diff-previous-difference` | Move to the previous difference (in a diff buffer) | 前の差分へ移ります（比較画面にて） |
+| `RET` | `diff-goto-source` | Open the clicked line, or the current difference, in the other window (in a diff buffer) | クリックで選んだ行、選んでいなければ今の差分の位置を、もう一方のウィンドウで開きます（比較画面にて） |
+| `w` | `diff-toggle-ignore-whitespace` | Toggle ignoring whitespace differences (in a diff buffer) | 空白の違いを無視するかを切り替えます（比較画面にて） |
+| `i` | `diff-toggle-ignore-case` | Toggle ignoring case differences (in a diff buffer) | 大文字と小文字の違いを無視するかを切り替えます（比較画面にて） |
+| `g` / `!` | `diff-recompute` | Compare the two sides again, reading the files compared from disk again (in a diff buffer) | 左右を比べ直します。ディスクから読んで比べていたファイルは読み直します（比較画面にて） |
+| `a` | `diff-copy-a-to-b` | Copy the current difference from A to B, opening B's file if needed (in a diff buffer; also the `→` button) | 今の差分を A から B へコピーします。B のファイルが開いていなければ開きます（比較画面にて。`→` ボタンでも同じ） |
+| `b` | `diff-copy-b-to-a` | Copy the current difference from B to A, opening A's file if needed (in a diff buffer; also the `←` button) | 今の差分を B から A へコピーします。A のファイルが開いていなければ開きます（比較画面にて。`←` ボタンでも同じ） |
+| `u` | `diff-undo-copy` | Undo the last copy, unless that buffer was edited after it (in a diff buffer) | 直前のコピーを取り消します。コピーの後にそのバッファを編集していれば取り消しません（比較画面にて） |
+| `s` | `diff-save` | Save the compared files that have unsaved changes, keeping their encoding and line endings (in a diff buffer) | 未保存の変更がある比較中のファイルを、文字コードと改行コードを保ったまま保存します（比較画面にて） |
+| `N` / `P` | `diff-next-file` / `diff-previous-file` | Open the next or previous differing file of the folder comparison (in a diff buffer opened from one) | フォルダ比較の次・前の「違う」ファイルの比較を開きます（フォルダ比較から開いた比較画面にて） |
+| `q` | `diff-quit` | Close the diff buffer, returning to the folder comparison it was opened from | 比較画面を閉じます。フォルダ比較から開いたときはその一覧に戻ります |
+| `n` / `p` | `dir-diff-next` / `dir-diff-previous` | Move to the next or previous file (in a folder comparison) | 次・前のファイルの行へ移ります（フォルダ比較の一覧にて） |
+| `RET` / `f` | `dir-diff-open` | Compare the file on this line side by side, or open it when only one folder has it (in a folder comparison) | その行のファイルを左右に並べて比較します。片方のフォルダにしか無いファイルはそのまま開きます（フォルダ比較の一覧にて） |
+| `=` | `dir-diff-toggle-same` | Toggle hiding the files that are the same (in a folder comparison) | 同じファイルを隠すかを切り替えます（フォルダ比較の一覧にて） |
+| `g` | `dir-diff-recompute` | Compare the two folders again (in a folder comparison) | 2 つのフォルダを比べ直します（フォルダ比較の一覧にて） |
+| `q` | `dir-diff-quit` | Close the folder comparison | フォルダ比較の一覧を閉じます |
+
+> The diff buffer follows edits to open buffers, and shows each side's encoding and line endings in its header without counting them as differences. Its keys follow Emacs' ediff; `C-s`, `C-v` and `M-v` work as usual, and Shift + wheel scrolls sideways. Besides the colors, the middle column marks changed lines `~`, removed lines `-` and added lines `+`. The folder comparison marks each file `!=` (differs), `<` (only in A), `>` (only in B), `=` (same) or `??` (unreadable); it compares bytes, so files that differ only in encoding or line endings show as `!=` and open with no differences. It skips `.git` and `node_modules`, follows no links, and does not compare network (UNC) folders. / 比較画面は、開いているバッファの編集に追従します。左右の文字コードと改行コードは見出しに表示し、差分には数えません。キーは Emacs の ediff に合わせています。`C-s`・`C-v`・`M-v` はふだんどおり使え、Shift + ホイールで横にずらせます。色に加えて、真ん中の列に変更 `~`・削除 `-`・追加 `+` の印を出します。フォルダ比較の一覧は各ファイルに `!=`（違う）・`<`（A のみ）・`>`（B のみ）・`=`（同じ）・`??`（読めない）の印を付けます。バイト列で比べるので、文字コードや改行コードだけが違うファイルは `!=` になり、開くと差分 0 件です。`.git` と `node_modules` の中はたどらず、リンクもたどらず、ネットワーク（UNC）のフォルダは比べません。
 
 ## Editing / 編集
 
@@ -820,6 +847,7 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Save Place Mode | `save-place-mode` / `set-save-place-mode` / `get-save-place-mode` | Reopening a file returns the cursor to where you left it (on by default) | ファイルを開き直したとき前回のカーソル位置へ戻す（デフォルト ON） |
 | Auto Window Prefer Longest Edge | `split-window-prefer-longest` / `set-split-window-prefer-longest` / `get-split-window-prefer-longest` | Automatic splits divide along the longer edge (Emacs 31.1 compatible) | 自動分割で長辺方向を優先する（Emacs 31.1 互換） |
 | Case Sensitive Search | `set-case-sensitive-search` / `get-case-sensitive-search` | Whether search distinguishes upper and lower case | 検索で大文字小文字を区別するかどうか |
+| Migemo Search | `toggle-migemo-search` / `set-migemo-search` / `get-migemo-search` | Lowercase romaji in `C-s` / `C-r` also matches its hiragana, katakana and kanji (candidates from the bundled Mozc, whatever the Japanese input method), in buffers that contain Japanese; the prompt shows `Migemo I-search` (on by default) | `C-s` / `C-r` で小文字のローマ字を打つと、その読みのひらがな・カタカナと漢字にも一致する（漢字は同梱の Mozc の変換候補。日本語入力の設定に依らない）。日本語を含むバッファで働き、問いに `Migemo I-search` と出る（デフォルト ON） |
 | Kill Ring Size | `set-kill-ring-max` / `get-kill-ring-max` | Maximum number of entries kept in the kill ring | キルリングの最大保持件数 |
 | Undo Limit | `set-max-undo-limit` / `get-max-undo-limit` | Maximum number of undo steps kept per buffer | バッファごとに保持する最大 Undo 回数 |
 
