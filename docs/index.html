@@ -1542,8 +1542,9 @@
           <p>インクリメンタル検索（<code style="font-family:var(--mono);font-size:11px;">C-s/r</code>）、対話的置換（<code
               style="font-family:var(--mono);font-size:11px;">M-%</code>）、一致行の一覧（<code
               style="font-family:var(--mono);font-size:11px;">M-s o</code>）、行のライブ絞り込み（<code
-              style="font-family:var(--mono);font-size:11px;">M-s l</code>）、ディレクトリ横断grep（<code
-              style="font-family:var(--mono);font-size:11px;">M-x grep</code>）、2 つのファイル・フォルダを左右に並べた比較（<code
+              style="font-family:var(--mono);font-size:11px;">M-s l</code>）、文字コードを判定するフォルダ横断の正規表現 grep（<code
+              style="font-family:var(--mono);font-size:11px;">M-x grep</code>。<code
+              style="font-family:var(--mono);font-size:11px;">M-g n</code> で一致をたどり、ファイルをまたいで置換も）、2 つのファイル・フォルダを左右に並べた比較（<code
               style="font-family:var(--mono);font-size:11px;">M-x diff</code>）に対応しています。</p>
         </div>
         <div class="fg-item">
@@ -2033,7 +2034,12 @@
                 class="kb-desc">バッファ先頭 / 末尾</span>
             </div>
             <div class="kb-row">
-              <div class="kb-keys"><kbd>M-g</kbd></div><span class="kb-desc">指定行へジャンプ</span>
+              <div class="kb-keys"><kbd>M-g g</kbd></div><span class="kb-desc">指定行へジャンプ</span>
+            </div>
+            <div class="kb-row">
+              <div class="kb-keys"><kbd>M-g n</kbd><span
+                  style="color:var(--text-3);font-size:11px;">/</span><kbd>M-g p</kbd></div><span
+                class="kb-desc">grep・occur の次 / 前の一致</span>
             </div>
           </div>
           <div class="kb-group">

@@ -439,7 +439,8 @@ footer{
               <tr><td><kbd>M-f</kbd> / <kbd>M-b</kbd></td><td class="desc">単語単位（Intl.Segmenter 対応）</td></tr>
               <tr><td><kbd>M-&lt;</kbd> / <kbd>M-&gt;</kbd></td><td class="desc">バッファ先頭 / 末尾</td></tr>
               <tr><td><kbd>C-v</kbd> / <kbd>M-v</kbd></td><td class="desc">1ページ 下 / 上</td></tr>
-              <tr><td><kbd>M-g</kbd></td><td class="desc">指定行番号へジャンプ</td></tr>
+              <tr><td><kbd>M-g g</kbd></td><td class="desc">指定行番号へジャンプ</td></tr>
+              <tr><td><kbd>M-g n</kbd> / <kbd>M-g p</kbd></td><td class="desc">grep・occur の次・前の一致へ飛ぶ</td></tr>
               <tr><td><kbd>C-'</kbd></td><td class="desc">Avy ジャンプ — 画面内の任意の場所へラベルで即移動</td></tr>
               <tr><td><kbd>C-;</kbd></td><td class="desc">行展開 — 右端で切れた行をオーバーレイ表示。選択範囲の表示にも対応。</td></tr>
               <tr><td><kbd>C-u C-SPC</kbd></td><td class="desc">マークリングを遡ってジャンプ</td></tr>
@@ -581,7 +582,7 @@ footer{
               <tr><td><kbd>M-x replace-string-buffer</kbd></td><td class="desc">バッファ全体を一括置換</td></tr>
               <tr><td><kbd>M-s o</kbd></td><td class="desc">バッファ内の一致行を <code>*Occur*</code> に一覧表示（<kbd>Enter</kbd> で該当行へジャンプ）</td></tr>
               <tr><td><kbd>M-s l</kbd></td><td class="desc">行をミニバッファでライブ絞り込み（<kbd>C-n</kbd>/<kbd>C-p</kbd> の移動に合わせて本文をプレビュー、<kbd>Enter</kbd> でジャンプ、<kbd>C-g</kbd> で元の位置へ復帰）</td></tr>
-              <tr><td><kbd>M-x grep</kbd></td><td class="desc">ディレクトリ内の複数ファイルを横断検索（<kbd>Enter</kbd> で該当ファイル・行へジャンプ）</td></tr>
+              <tr><td><kbd>M-x grep</kbd></td><td class="desc">フォルダ内の複数ファイルを正規表現で横断検索（検索語 → ファイル名 → フォルダの順に尋ねます。ファイルごとに文字コードを判定。結果はファイル名・行番号・一致に色が付き、<kbd>Enter</kbd> で該当ファイル・行へジャンプ。<kbd>M-g n</kbd> / <kbd>M-g p</kbd> で一致を順にたどり、<code>*grep*</code> の <kbd>r</kbd> でファイルをまたいで置換）</td></tr>
               <tr><td><kbd>M-x diff</kbd></td><td class="desc">2 つのファイルを左右に並べて比較。フォルダを 2 つ指定すると違うファイルを一覧にする（<kbd>n</kbd>/<kbd>p</kbd> で差分を移動、<kbd>Enter</kbd> でその行を開く、<kbd>a</kbd>/<kbd>b</kbd> で差分をもう一方へコピー）</td></tr>
             </tbody>
           </table>
@@ -980,6 +981,7 @@ footer{
               <thead><tr><th>キー / コマンド</th><th>動作</th></tr></thead>
               <tbody>
                 <tr><td><kbd>M-x command-list</kbd></td><td class="desc">コマンド一覧を表示します</td></tr>
+                <tr><td><kbd>M-x about-elecxzy</kbd></td><td class="desc">基本のキーとヘルプの探し方をまとめた起動画面を表示します（起動時に表示されるもの）</td></tr>
                 <tr><td><kbd>M-x license</kbd></td><td class="desc">ライセンス情報を表示します</td></tr>
                 <tr><td><kbd>M-x version</kbd></td><td class="desc">バージョン情報を表示します</td></tr>
                 <tr><td><kbd>M-x elecxzy-uptime</kbd></td><td class="desc">この elecxzy 起動からの経過時間を表示します（Emacs <code>emacs-uptime</code> 互換）</td></tr>
@@ -1051,8 +1053,9 @@ footer{
                 <tr><td><kbd>C-u 0 C-l</kbd></td><td class="desc">カーソル行を画面の一番上に配置します</td></tr>
                 <tr><td><kbd>C-u -1 C-l</kbd></td><td class="desc">カーソル行を画面の一番下に配置します</td></tr>
                 <tr><td><kbd>C-u n C-l</kbd></td><td class="desc">カーソル行を画面上から n 行目に配置します</td></tr>
-                <tr><td><kbd>M-g</kbd></td><td class="desc">指定した行番号へジャンプします</td></tr>
-                <tr><td><kbd>M-x goto-char</kbd></td><td class="desc">バッファ先頭からの文字数（改行は1文字としてカウント）へジャンプします</td></tr>
+                <tr><td><kbd>M-g g</kbd></td><td class="desc">指定した行番号へジャンプします</td></tr>
+                <tr><td><kbd>M-g n</kbd> / <kbd>M-g p</kbd></td><td class="desc">次・前の grep・occur の一致へ飛びます。Emacs と同じく、<code>*grep*</code> / <code>*Occur*</code> の今の行に <code>=&gt;</code> を出し、飛んだ先の一致を少しのあいだ光らせます（<kbd>C-u M-g n</kbd> で最初から）</td></tr>
+                <tr><td><kbd>M-g c</kbd></td><td class="desc">バッファ先頭からの文字数（改行は1文字としてカウント）へジャンプします</td></tr>
                 <tr><td><kbd>M-x move-to-column</kbd></td><td class="desc">現在の行の指定したカラムに移動します</td></tr>
                 <tr><td><kbd>C-'</kbd></td><td class="desc">画面上の文字（単語境界）へラベルを入力して高速にジャンプします (C-s/C-r の最中に実行すると現在の検索クエリを引き継いでジャンプします)</td></tr>
                 <tr><td><kbd>C-;</kbd></td><td class="desc">右端で切れた行をポップアップ表示します（「...」インジケータのクリックでも実行可能）。また、選択範囲がある場合はその内容を表示します。</td></tr>
@@ -1260,7 +1263,9 @@ footer{
                 <tr><td><kbd>M-%</kbd></td><td class="desc">対話的な文字列置換（y/n/!/q）を実行します</td></tr>
                 <tr><td><kbd>M-s o</kbd></td><td class="desc">現在のバッファ内で一致する行を <code>*Occur*</code> バッファに一覧表示します（<kbd>Enter</kbd> でカーソル行に対応する行へジャンプ）</td></tr>
                 <tr><td><kbd>M-s l</kbd></td><td class="desc">バッファの行をミニバッファでライブ絞り込みしてジャンプします（空白区切りの AND 検索。<kbd>C-n</kbd>/<kbd>C-p</kbd> で候補を移動するたびに本文をプレビュー、<kbd>Enter</kbd> で確定、<kbd>C-g</kbd> で元の位置へ復帰、<kbd>C-'</kbd> で Avy へ移行。候補表示は一度に最大 300 件）</td></tr>
-                <tr><td><kbd>M-x grep</kbd></td><td class="desc">ディレクトリ内の複数ファイルをまたいで文字列検索（Grep）を行います（<kbd>Enter</kbd> でカーソル行に対応するファイル・行へジャンプ）</td></tr>
+                <tr><td><kbd>M-x grep</kbd></td><td class="desc">フォルダの下のファイルを JavaScript の正規表現で検索します。検索語 → ファイル名 → フォルダの順に尋ね、ファイルごとに文字コードを判定します。検索語に大文字が無ければ大文字小文字を区別せず、ファイル名を空にすると全部のファイルを探します。<code>*grep*</code> はファイル名・行番号・一致に色を付けます（<kbd>C-u</kbd> で入力した文字列そのものを探す。<kbd>Enter</kbd> でカーソル行に対応するファイル・行へジャンプ）</td></tr>
+                <tr><td><kbd>r</kbd>（<code>*grep*</code> の中）</td><td class="desc">grep の一致を、ファイルをまたいで 1 件ずつ尋ねながら置換します（置換後の文字列は Emacs の書き方: <code>\1</code>・<code>\&amp;</code>。正規表現に無いグループは断ります。保存はしないので <kbd>C-x s</kbd> で保存）</td></tr>
+                <tr><td><kbd>C-x s</kbd></td><td class="desc">変更のあるファイルを順に尋ねて保存します（<kbd>C-u</kbd> で尋ねずに全部保存。保存できないファイルがあればそこで止めます）</td></tr>
               </tbody>
             </table>
           </div>
@@ -1767,6 +1772,9 @@ footer{
                 <tr><td><kbd>M-x toggle-show-git-branch</kbd></td><td class="desc">モードラインの Git ブランチ表示（<code>.git/HEAD</code> を読む。デフォルト ON）を切り替えます</td></tr>
                 <tr><td><kbd>M-x set-show-git-branch</kbd></td><td class="desc">モードラインに Git ブランチを表示するかを設定します</td></tr>
                 <tr><td><kbd>M-x get-show-git-branch</kbd></td><td class="desc">モードラインに Git ブランチを表示しているかを表示します</td></tr>
+                <tr><td><kbd>M-x toggle-show-startup-screen</kbd></td><td class="desc">ファイルを指定せずに起動したときの起動画面（デフォルト ON）を切り替えます。OFF なら空の <code>*scratch*</code> で起動します</td></tr>
+                <tr><td><kbd>M-x set-show-startup-screen</kbd></td><td class="desc">起動画面を表示するかを設定します</td></tr>
+                <tr><td><kbd>M-x get-show-startup-screen</kbd></td><td class="desc">起動画面を表示する設定かを表示します</td></tr>
                 <tr><td><kbd>M-x set-display-datetime-format</kbd></td><td class="desc">日時表示のフォーマットを設定します</td></tr>
                 <tr><td><kbd>M-x set-clipboard-integration</kbd></td><td class="desc">OSクリップボード連携の有効・無効を設定します</td></tr>
                 <tr><td><kbd>M-x set-current-directory</kbd></td><td class="desc">カレントディレクトリを変更します</td></tr>

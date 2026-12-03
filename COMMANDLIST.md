@@ -94,6 +94,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
 | `M-x` | `command-list` | Show this command list | コマンド一覧を表示します |
+| `M-x` | `about-elecxzy` | Show the welcome screen with the essential keys and where to find help (the one shown at startup) | 基本のキーとヘルプの探し方をまとめた起動画面を表示します（起動時に表示されるもの） |
 | `M-x` | `license` | Show license information | ライセンス情報を表示します |
 | `M-x` | `version` | Show version information | バージョン情報を表示します |
 | `M-x` | `elecxzy-uptime` | Show uptime since this elecxzy instance was started (Emacs `emacs-uptime` compatible) | この elecxzy 起動からの経過時間を表示します (Emacs `emacs-uptime` 互換) |
@@ -110,6 +111,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `C-x C-r` | `find-file-read-only` | Open a file as read-only | 読み取り専用でファイルを開きます |
 | `C-x p f` | `project-find-file` | Narrow every file in the workspace folders (or, with no workspace open, the Git repository or current directory) live in the minibuffer and open the one you pick (space-separated AND search; Git repositories honour `.gitignore`) | ワークスペースのフォルダ（未オープン時は Git リポジトリかカレントディレクトリ）の全ファイルをミニバッファでライブ絞り込みし、選んだファイルを開きます（空白区切りの AND 検索。Git リポジトリでは `.gitignore` を反映） |
 | `C-x C-s` | `save-buffer` | Save current buffer | 現在のバッファを保存します |
+| `C-x s` | `save-some-buffers` | Ask about each modified file and save the ones you choose (`y`/`SPC` save, `n`/`DEL`/`Delete` skip, `!` save the rest, `.` save this one and stop, `q`/`Enter` stop); saving stops at a file that cannot be saved; with `C-u`, save all without asking | 変更のあるファイルを順に尋ねて保存します（`y`/`SPC` 保存、`n`/`DEL`/`Delete` 保存しない、`!` 残りを全部保存、`.` これを保存して終わる、`q`/`Enter` 終わる）。保存できないファイルがあれば、そこで止めます。`C-u` を付けると尋ねずに全部保存します |
 | `C-x C-w` | `write-file` | Save buffer as a new file | 名前を付けて保存します |
 | `C-x M-w` | `write-file-dialog` | Save buffer using OS dialog | OSダイアログを使用して保存します |
 | `C-x i` | `insert-file` | Insert a file at cursor | カーソル位置にファイルを挿入します |
@@ -487,8 +489,8 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 ### Jumping / ジャンプ
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
-| `M-g` | `goto-line` | Jump to a specific line number | 指定した行番号へジャンプします |
-| `M-x` | `goto-char` | Jump to a character position from the start (newlines count as 1) | バッファ先頭からの文字数（改行は1文字としてカウント）へジャンプします |
+| `M-g g` / `M-g M-g` | `goto-line` | Jump to a specific line number | 指定した行番号へジャンプします |
+| `M-g c` | `goto-char` | Jump to a character position from the start (newlines count as 1) | バッファ先頭からの文字数（改行は1文字としてカウント）へジャンプします |
 | `M-x` | `move-to-column` | Move to a specific column on the current line | 現在の行の指定したカラムに移動します |
 | `C-'` | `avy-goto-char-timer` | Jump to visible text using character labels (Can be used during isearch to jump with current query) | 画面上の文字（単語境界）へラベルを入力して高速にジャンプします (C-s/C-r の最中に実行すると現在の検索クエリを引き継いでジャンプします) |
 | `C-;` | `show-line-expansion` | Show full text of the truncated line in an overlay (also triggered by clicking the `...` indicator). When text is selected, it pops up the selection instead. | 右端で切れた行をポップアップ表示します（`...` インジケーターのクリックでも実行可能）。また、選択範囲がある場合はその内容を表示します。 |
@@ -500,8 +502,28 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `C-r` | `isearch-backward` | Incremental search backward; pressing it again after a failed search wraps to the bottom (Supports `C-'` to trigger Avy jump) | 後方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと末尾から探し直します (`C-'` で Avy ジャンプへ移行可能) |
 | `M-%` | `query-replace` | Interactive search and replace | 対話的な文字列置換（y/n/!/q）を実行します |
 | `M-s o` | `occur` | List every line in the current buffer matching a string into an `*Occur*` buffer (`Enter` jumps to the line under the cursor) | 現在のバッファ内で一致する行を `*Occur*` バッファに一覧表示します（`Enter` でカーソル行に対応する行へジャンプ） |
+| `C-o` | `occur-display-occurrence` | Show the line of the entry at point in the other window, staying in `*Occur*` | カーソル行の一致を隣のペインに表示し、`*Occur*` に留まります |
+| `M-n` | `occur-next` | Move to the next match without visiting it (in `*Occur*`) | 次の一致へ移ります。開きはしません（`*Occur*` にて） |
+| `M-p` | `occur-prev` | Move to the previous match without visiting it (in `*Occur*`) | 前の一致へ移ります。開きはしません（`*Occur*` にて） |
+| `M-g n` / `M-g M-n` / ``C-x ` `` | `next-error` | Visit the next grep or occur match (`*grep*` / `*Occur*` mark it with `=>` and the match is highlighted briefly); with `C-u`, start again from the first | 次の grep・occur の一致へ飛びます（`*grep*` / `*Occur*` のその行に `=>` を出し、一致を少しのあいだ光らせます）。`C-u` を付けると最初からやり直します |
+| `M-g p` / `M-g M-p` | `previous-error` | Visit the previous grep or occur match | 前の grep・occur の一致へ飛びます |
+| `M-x` | `first-error` | Visit the first grep or occur match (the Nth with a numeric argument) | 最初の grep・occur の一致へ飛びます（数の前置引数で N 番目） |
+| `n` | `next-error-no-select` | Show the next match in the other window, staying in `*grep*` / `*Occur*` (`C-u 3 n` moves three) | 次の一致を隣のペインに表示し、`*grep*` / `*Occur*` に留まります（`C-u 3 n` で 3 件先） |
+| `p` | `previous-error-no-select` | Show the previous match in the other window, staying in `*grep*` / `*Occur*` | 前の一致を隣のペインに表示し、`*grep*` / `*Occur*` に留まります |
 | `M-s l` | `consult-line` | Narrow the buffer's lines live in the minibuffer and jump (space-separated AND search, `C-n`/`C-p` to move with live preview, `Enter` to jump, `C-g` to return, `C-'` to hand off to Avy; shows up to 300 candidates at a time; also works in Markdown / HTML / Text previews, where it scrolls the preview to the matching line) | バッファの行をミニバッファでライブ絞り込みしてジャンプします（空白区切りの AND 検索、`C-n`/`C-p` で候補移動＝その場でプレビュー、`Enter` で確定、`C-g` で元の位置に復帰、`C-'` で Avy へ移行。候補表示は一度に最大 300 件。Markdown / HTML / Text プレビューでも使えます＝該当行までプレビューをスクロールします） |
-| `M-x` | `grep` | Run grep to search files in directory (`Enter` jumps to the file and line under the cursor) | ディレクトリ内の複数ファイルをまたいで文字列検索（Grep）を行います（`Enter` でカーソル行に対応するファイル・行へジャンプ） |
+| `M-x` | `grep` | Search the files under a folder for a JavaScript regexp, asking for the pattern, the file names (`*.ts;*.md`) and the folder in that order; each file's encoding is detected (Shift_JIS, UTF-16 …). Case is ignored unless the pattern has an uppercase letter; an empty file pattern searches every file. With `C-u`, search for the string as typed. Unsaved files are offered for saving first. `*grep*` colors the file names, line numbers and matches | フォルダの下のファイルを JavaScript の正規表現で検索します。検索語 → ファイル名（`*.ts;*.md`）→ フォルダの順に尋ね、ファイルごとに文字コード（Shift_JIS・UTF-16 など）を判定します。検索語に大文字が無ければ大文字小文字を区別しません。ファイル名を空にすると全部のファイルを探します。`C-u` を付けると入力した文字列そのものを探します。未保存のファイルがあれば先に保存を尋ねます。`*grep*` はファイル名・行番号・一致に色を付けます |
+| `M-x` | `rgrep` | Same as `grep` (the name Emacs uses for this recursive search) | `grep` と同じです（Emacs でこの再帰検索に使う名前） |
+| `Enter` / `f` / `F4` | `grep-goto-file` | Open the match on this line in the other window and move there (in `*grep*`) | この行の一致を隣のペインで開き、そこへ移ります（`*grep*` にて） |
+| `C-o` | `grep-display-match` | Show the match on this line in the other window, staying in `*grep*` | この行の一致を隣のペインに表示し、`*grep*` に留まります |
+| `TAB` / `M-n` | `grep-next-match` | Move to the next line with a match without opening it (in `*grep*`) | 次の一致の行へ移ります。開きはしません（`*grep*` にて） |
+| `S-TAB` / `M-p` | `grep-previous-match` | Move to the previous line with a match without opening it (in `*grep*`) | 前の一致の行へ移ります。開きはしません（`*grep*` にて） |
+| `}` | `grep-next-file` | Move to the first match of the next file (in `*grep*`) | 次のファイルの最初の一致へ移ります（`*grep*` にて） |
+| `{` | `grep-previous-file` | Move to the last match of the previous file (in `*grep*`) | 前のファイルの最後の一致へ移ります（`*grep*` にて） |
+| `g` | `grep-rerun` | Run the same search again (in `*grep*`) | 同じ条件で検索し直します（`*grep*` にて） |
+| `SPC` / `DEL` | `scroll-up-command` / `scroll-down-command` | Scroll `*grep*` forward / back | `*grep*` を下（先）・上（前）へスクロールします |
+| `q` | `delete-window` | Close the `*grep*` / `*Occur*` window | `*grep*` / `*Occur*` のペインを閉じます |
+| `k` | `kill-grep` | Stop the running search, keeping the matches found so far (in `*grep*`) | 走っている検索を止めます。それまでの一致は残ります（`*grep*` にて） |
+| `r` | `grep-query-replace` | Replace the matches listed in `*grep*`, opening each file and asking about each match (`y`/`SPC` replace, `n`/`DEL`/`Delete` skip, `!` the rest of this file, `Y` all remaining files, `N` skip the rest of this file, `.` replace and stop, `q`/`Enter`/`C-g` stop). The replacement uses Emacs syntax: `\1`…`\9` for groups, `\&` for the whole match, `\\` for a backslash; `$` is a plain character; a group the regexp does not have is refused. Files are not saved (`C-x s` saves them) | `*grep*` に並んだ一致を、ファイルを順に開きながら 1 件ずつ尋ねて置換します（`y`/`SPC` 置換、`n`/`DEL`/`Delete` 飛ばす、`!` このファイルの残りを全部、`Y` 残りのファイルも全部、`N` このファイルの残りを飛ばす、`.` 置換して終わる、`q`/`Enter`/`C-g` 終わる）。置換後の文字列は Emacs の書き方です（`\1`〜`\9` がグループ、`\&` が一致の全体、`\\` がバックスラッシュ。`$` はそのままの文字。正規表現に無いグループは断ります）。保存はしません（`C-x s` で保存できます） |
 
 ## Windows & Buffers / ウィンドウとバッファ
 
@@ -560,8 +582,8 @@ Sidebars share one set of navigation keys. Each section below lists only the key
 ### Common Keys / 共通キー
 | Keys / キー | Action (English) | 操作 (日本語) |
 |:---|:---|:---|
-| `C-n` / `j` | Move focus down | フォーカスを下に移動します |
-| `C-p` / `k` | Move focus up | フォーカスを上に移動します |
+| `C-n` / `j` / `Down` | Move focus down | フォーカスを下に移動します |
+| `C-p` / `k` / `Up` | Move focus up | フォーカスを上に移動します |
 | `C-v` | Scroll down one page | 1ページ分下にスクロールします |
 | `M-v` | Scroll up one page | 1ページ分上にスクロールします |
 | `M-<` | Jump to the beginning of the list | 一覧の先頭に移動します |
@@ -820,6 +842,7 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Matching Brackets | `show-paren-mode` / `set-show-paren-mode` / `get-show-paren-mode` | Highlight of the bracket next to point and its partner (Emacs `show-paren-mode` compatible) | カーソル隣の括弧と対応する括弧のハイライト（Emacs `show-paren-mode` 互換） |
 | Current Line Highlight | `hl-line-mode` / `global-hl-line-mode` / `set-hl-line-mode` / `get-hl-line-mode` | Highlight of the line the cursor is on (Emacs `hl-line-mode` compatible) | カーソル行のハイライト（Emacs `hl-line-mode` 互換） |
 | Line Numbers | `set-line-number-mode` / `get-line-number-mode` | Line numbers in the gutter (on/off) | 行番号の表示（on/off） |
+| Startup Screen | `toggle-show-startup-screen` / `set-show-startup-screen` / `get-show-startup-screen` | The welcome screen (`*elecxzy*`) shown when starting without a file; off starts with an empty `*scratch*` as before (on by default, Emacs `inhibit-startup-screen` reversed) | ファイルを指定せずに起動したときの起動画面（`*elecxzy*`）。OFF にすると従来どおり空の `*scratch*` で起動します（デフォルト ON。Emacs の `inhibit-startup-screen` の逆） |
 | File Tab Bar | `toggle-file-tabs` / `show-file-tabs` / `hide-file-tabs` / `get-show-file-tabs` | Tab bar listing open files above the editor | エディタの上に開いているファイルのタブバーを表示 |
 | Pin Workspace Sidebar | `toggle-workspace-sidebar-pin` / `set-workspace-sidebar-pin` / `get-workspace-sidebar-pin` | Keep the Workspace sidebar open beside the editor, also after a restart (off by default) | ワークスペースサイドバーをエディタの横に表示したままにする（再起動後も表示。デフォルト OFF） |
 | Pin Git Sidebar | `toggle-git-sidebar-pin` / `set-git-sidebar-pin` / `get-git-sidebar-pin` | Keep the Git sidebar open beside the editor, also after a restart (off by default) | Git サイドバーをエディタの横に表示したままにする（再起動後も表示。デフォルト OFF） |
