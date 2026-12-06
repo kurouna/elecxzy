@@ -1375,7 +1375,7 @@
         <kbd>C-\</kbd> による IME ON/OFF 切り替えはもちろん、<kbd>M-x</kbd> や <kbd>C-u</kbd> などのプレフィックスキー入力時には自動的に IME
         をオフにするなど、デフォルト状態での使いやすさにこだわっています。<br><br>
         さらに、同梱の <strong>Mozc</strong> で日本語を入力することもできます（設定で選択）。未確定と候補窓はエディタのフォントとテーマで描かれ、
-        IME と Emacs のキーがぶつかりません。学習とユーザー辞書はアプリ専用のフォルダに保存され、<kbd>M-x mozc-user-dict-add</kbd> で単語を登録、Microsoft IME の辞書の取り込みもできます。句読点や記号・サジェストなどの Mozc の設定は <kbd>M-x mozc-config</kbd> で変えられます。確定した後でも、文字列を選択して <kbd>変換</kbd> キー（または <kbd>M-x mozc-reconvert</kbd>）で変換し直せ、確定した直後なら <kbd>C-Backspace</kbd> で変換中の状態に戻せます。<br><br>
+        IME と Emacs のキーがぶつかりません。文脈を見て変換する shunti（shuntelligence）のエンジンも同梱していて、設定で Mozc と切り替えられます。学習とユーザー辞書はアプリ専用のフォルダに保存され、<kbd>M-x mozc-user-dict-add</kbd> で単語を登録、Microsoft IME の辞書の取り込みもできます。句読点や記号・サジェストなどの Mozc の設定は <kbd>M-x mozc-config</kbd>、スペースの幅や句読点などの shunti の設定は <kbd>M-x shunti-config</kbd> で変えられます。確定した後でも、文字列を選択して <kbd>変換</kbd> キー（または <kbd>M-x mozc-reconvert</kbd>）で変換し直せ、確定した直後なら <kbd>C-Backspace</kbd> で変換中の状態に戻せます。<br><br>
         また、<code style="font-family:var(--mono);font-size:13px;color:var(--blue-hi);">Intl.Segmenter</code>
         を活用した日本語処理により、<kbd>M-f</kbd>/<kbd>M-b</kbd> での文節単位の移動や、ポップアップ時の正確な折り返しにも対応しています。
       </p>
