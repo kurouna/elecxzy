@@ -951,9 +951,9 @@ Tokens accepted by `set-display-datetime-format` and `insert-datetime`. / `set-d
 
 ### Plugins / プラグイン
 
-Drop a TypeScript file in the `plugins` folder (next to `config.json`) that `export default`s an object `{ command, description, execute(input) }` to add your own `M-x` command. Plugins run in an isolated, network-blocked Web Worker. The plugin system is disabled by default — enable it with `M-x enable-plugins`. See README for the authoring guide.
+Drop a TypeScript file in the `plugins` folder (next to `config.json`) that `export default`s an object `{ command, description, execute(input) }` to add your own `M-x` command. Plugins run in an isolated, network-blocked Web Worker. The plugin system is disabled by default — enable it with `M-x enable-plugins`. See [PLUGINS.en.md](./PLUGINS.en.md) for the authoring guide.
 
-`config.json` と同じ場所の `plugins` フォルダに、`{ command, description, execute(input) }` を default export する TypeScript ファイルを置くと、独自の `M-x` コマンドを追加できます。プラグインは隔離され通信が遮断された Web Worker 内で実行されます。プラグイン機構は既定で無効です — `M-x enable-plugins` で有効化してください。書き方は README を参照してください。
+`config.json` と同じ場所の `plugins` フォルダに、`{ command, description, execute(input) }` を default export する TypeScript ファイルを置くと、独自の `M-x` コマンドを追加できます。プラグインは隔離され通信が遮断された Web Worker 内で実行されます。プラグイン機構は既定で無効です — `M-x enable-plugins` で有効化してください。書き方は [PLUGINS.md](./PLUGINS.md) を参照してください。
 
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
