@@ -158,6 +158,11 @@ More in [COMMANDLIST: Themes](./COMMANDLIST.md#themes--テーマ) and [Cursor & 
 </p>
 
 <p align="center">
+  <img src="./assets/screenshot/12-file-explorer.png" width="720" alt="Filer sidebar with a folder expanded (Tokyo Night theme)"><br>
+  <sub>Filer sidebar (<code>C-x d</code>) with a folder expanded (Tokyo Night theme)</sub>
+</p>
+
+<p align="center">
   <img src="./assets/screenshot/15-workspace.png" width="720" alt="Workspace sidebar with two folders"><br>
   <sub>Workspace sidebar with two folders</sub>
 </p>

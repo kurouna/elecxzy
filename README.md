@@ -158,6 +158,11 @@ https://github.com/user-attachments/assets/ea817cb4-85c9-4225-9425-5c61915823ab
 </p>
 
 <p align="center">
+  <img src="./assets/screenshot/12-file-explorer.png" width="720" alt="ファイラ・サイドバーでフォルダを展開したところ（Tokyo Night テーマ）"><br>
+  <sub>ファイラ・サイドバー（<code>C-x d</code>）でフォルダを展開したところ（Tokyo Night テーマ）</sub>
+</p>
+
+<p align="center">
   <img src="./assets/screenshot/15-workspace.png" width="720" alt="2 つのフォルダを登録したワークスペース・サイドバー"><br>
   <sub>2 つのフォルダを登録したワークスペース・サイドバー</sub>
 </p>
