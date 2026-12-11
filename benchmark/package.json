@@ -1,0 +1,17 @@
+{
+  "name": "elecxzy-benchmark",
+  "private": true,
+  "type": "module",
+  "description": "Compare the installed elecxzy with VS Code, Zed and Emacs (Windows only). See compare/README.md.",
+  "scripts": {
+    "bench:compare": "node compare/compare.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "koffi": "^3.4.0"
+  },
+  "devDependencies": {
+    "fast-check": "^4.11.0",
+    "vitest": "^5.1.2"
+  }
+}

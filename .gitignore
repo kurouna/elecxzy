@@ -143,3 +143,6 @@ src/
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# benchmark
+benchmark/.out/
