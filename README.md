@@ -216,9 +216,9 @@ https://github.com/user-attachments/assets/ea817cb4-85c9-4225-9425-5c61915823ab
 ## FAQ
 
 <details>
-<summary><b>右端で折り返し表示はできないのですか？</b></summary>
+<summary><b>右端で折り返し表示はできますか？</b></summary>
 
-現時点では、ウィンドウ端での動的な折り返し（ソフトラップ）には対応していません。折り返しを実装すると、仮想レンダリングの座標計算が複雑になり、速度と保守性が落ちるためです。代わりに、**`M-q`（Fill Paragraph）** で段落を整形するか、入力に合わせて改行を入れる **`auto-fill-mode`** を使うか、右端で切れた行を一時的に展開する **`C-;`（Show Line Expansion）** をお使いください。Markdown とテキストのプレビューは折り返して表示します。
+できます。全バッファで折り返すには設定 **Line Wrapping**（`M-x toggle-line-wrapping`）を、1 つのバッファだけなら **`M-x toggle-truncate-lines`（`C-x x t`）** を使います。既定は Emacs と違い OFF（切り詰め）です。折り返し中は `C-n` / `C-p` / `C-v` / `M-v` が表示行で動き、`C-a` / `C-e` / `C-k` は論理行全体に効きます。句読点が行頭に、始め括弧が行末に来ないよう禁則処理をします。英文を単語の途中で切らずに折り、`C-a` / `C-e` / `C-k` も表示行で働かせるには **`M-x visual-line-mode`** を使います。10,000 字を超える行は 1 行のまま表示し、特殊なバッファとプレビューには効きません。改行を入れて整形したいときは **`M-q`（Fill Paragraph）** や **`auto-fill-mode`** を使います。
 </details>
 
 <details>

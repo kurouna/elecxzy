@@ -212,6 +212,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `C-=` | `expand-region` | Expand region incrementally | 選択範囲を段階的に拡大します |
 | `C-- C-=` | `contract-region` | Contract region to previous state | 選択範囲を段階的に縮小します |
 | `Shift + arrow` | — | Start or extend selection toward the arrow direction. Note: selection is NOT cleared by pressing a plain (unshifted) arrow afterwards — use `C-g` or `C-SPC C-SPC` to deactivate the region explicitly. | Shift + 矢印キーで選択を開始・拡張します。一般的なエディタと異なり、選択中に Shift なしの矢印キーを押しても選択は解除されません。明示的に解除するには `C-g` または `C-SPC C-SPC` を使用してください。 |
+| `Mouse drag` | — | Select from where the button was pressed to where the pointer is; dragging above or below the pane scrolls it (and left or right of it, while lines are cut off). Double-click selects a word, `Shift + click` extends the region | ボタンを押した位置からポインタの位置までを選択します。ペインの上下の外へドラッグするとスクロールします（行を切り詰めているときは左右の外でも）。ダブルクリックで単語を選択し、`Shift` + クリックで選択範囲を伸ばします |
 
 ### Case, Transpose & Join / 大文字小文字・入れ替え・連結
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
@@ -257,8 +258,12 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `M-q` | `fill-paragraph` | Fill paragraph matching wrap column | 段落を折り返し幅に合わせて整形(ハードラップ)します |
 | `M-Q` | `unfill-paragraph` | Unfill paragraph (join into a single line) | ハードラップされた段落を1行に連結します（M-qの逆） |
 | `M-x` | `fill-paragraph-semlf` | Fill paragraph with semantic linefeeds: one sentence per line (long sentences still wrap at the wrap column) | 段落をセマンティック改行で整形します。1 文が 1 行になります（1 行に収まらない長い文は折り返し幅で折り返します）|
-| `C-x f` | `set-wrap-column` | Set the wrap column (`C-u` uses the current column, `C-u n` uses n) | 折り返し桁を設定します (`C-u` は現在の桁、`C-u n` は n) |
+| `C-x f` | `set-wrap-column` | Set the column that `fill-paragraph` and Auto Fill Mode wrap at, as Emacs' fill-column (`C-u` uses the current column, `C-u n` uses n). Line Wrapping on screen does not use it | `fill-paragraph` や Auto Fill Mode が改行を入れる桁 (Emacs の fill-column) を設定します (`C-u` は現在の桁、`C-u n` は n)。画面の行の折り返しには使いません |
 | `M-x` | `auto-fill-mode` | Toggle auto-fill-mode | 自動改行モード (Auto Fill Mode) を切り替えます |
+| `C-x x t` | `toggle-truncate-lines` | Show long lines wrapped at the pane edge, or cut off, in this buffer only (display only; no newline is inserted, unlike the fill commands above) | このバッファだけ、長い行をペインの右端で折り返して表示するか、切り詰めるかを切り替えます（表示だけで、上の整形と違い改行は入りません） |
+| `M-x` | `visual-line-mode` | Wrap long lines in this buffer between words instead of inside them, and make `C-a` / `C-e` / `C-k` / `C-c C-k` act on screen rows (the mode line shows `Word`) | このバッファで長い行を単語の途中で切らずに折り返し、`C-a` / `C-e` / `C-k` / `C-c C-k` を表示行に効かせます（モードラインに `Word` と出ます） |
+
+> Line wrapping (display) / 行の折り返し表示: unlike Emacs, long lines are cut off by default; turn wrapping on for every buffer with the Line Wrapping setting, or for one buffer with `toggle-truncate-lines` (kept for the session). While wrapping, `C-n` / `C-p` / `C-v` / `M-v` move by screen rows (`next-logical-line` / `previous-logical-line` move by whole lines) and `C-a` / `C-e` / `C-k` still act on the whole line (on the screen row with `visual-line-mode`, as does `C-c C-k`); continuation rows show ↩ in the line numbers; an opening bracket is not left at the end of a row, nor punctuation at the start; a tab on a continuation row counts its width from the start of that row; ligatures (Fira Code and the like) are not drawn; a line longer than 10,000 characters stays on one row and scrolls sideways only to follow the cursor (Shift + wheel does not scroll while wrapping). It does not apply to special buffers (`*grep*`, `*Buffer List*`, …) and previews, is off by default in buffers the editor made (shell, translation, …), and is suspended while the pane is narrower than 20 characters, in a file over 20 million characters or 300,000 lines, and during a rectangle selection (the mode line shows `Wrap-`, or `Word-` with `visual-line-mode`). / Emacs と違い、既定では長い行を切り詰めます。全バッファで折り返すには設定 Line Wrapping を、1 つのバッファだけなら `toggle-truncate-lines` を使います（セッションの間だけ有効）。折り返し中は `C-n` / `C-p` / `C-v` / `M-v` が表示行で動き（`next-logical-line` / `previous-logical-line` は論理行で動きます）、`C-a` / `C-e` / `C-k` は論理行全体に効きます（`visual-line-mode` では `C-c C-k` とともに表示行）。行番号の欄では継続行に ↩ が出ます。始め括弧は行末に、句読点は行頭に来ないよう禁則処理をします。継続行のタブは、その表示行の頭から幅を数えます。合字のあるフォント（Fira Code など）の合字は出ません。10,000 字を超える行は 1 行のまま表示し、カーソルに合わせてだけ横にずらします（折り返し中は Shift + ホイールで横にスクロールしません）。特殊なバッファ（`*grep*`、`*Buffer List*` など）とプレビューには効かず、エディタが作ったバッファ（シェル、翻訳など）では既定で off です。ペインが 20 字より狭いとき、2,000 万字か 30 万行を超えるファイル、矩形選択の間は止まります（モードラインに `Wrap-`、`visual-line-mode` では `Word-` と出ます）。
 
 ### Replace & Count / 置換とカウント
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
@@ -469,6 +474,8 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `C-b` / `Left` | `backward-char` | Move cursor backward one character | カーソルを左に1文字移動します |
 | `C-n` / `Down` | `next-line` | Move cursor to the next line | 次の行に移動します |
 | `C-p` / `Up` | `previous-line` | Move cursor to the previous line | 前の行に移動します |
+| `M-x` | `next-logical-line` | Move to the next logical line, skipping the rest of a wrapped line | 折り返した行の続きを飛ばして、次の論理行へ移動します |
+| `M-x` | `previous-logical-line` | Move to the previous logical line, skipping wrapped rows | 折り返した行の続きを飛ばして、前の論理行へ移動します |
 | `C-a` / `Home` | `beginning-of-line` | Move to the beginning of the line | 行頭に移動します |
 | `C-e` / `End` | `end-of-line` | Move to the end of the line | 行末に移動します |
 | `M-m` | `back-to-indentation` | Move to the first non-whitespace character of the line | 行頭の空白を飛ばして、最初の中身のある文字へ移動します |
@@ -846,6 +853,7 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Syntax Highlighting | `font-lock-mode` / `global-font-lock-mode` / `set-font-lock-mode` / `get-font-lock-mode` | Syntax highlighting in every buffer (Emacs `font-lock-mode` compatible) | 全バッファのシンタックスハイライト（Emacs `font-lock-mode` 互換） |
 | Matching Brackets | `show-paren-mode` / `set-show-paren-mode` / `get-show-paren-mode` | Highlight of the bracket next to point and its partner (Emacs `show-paren-mode` compatible) | カーソル隣の括弧と対応する括弧のハイライト（Emacs `show-paren-mode` 互換） |
 | Current Line Highlight | `hl-line-mode` / `global-hl-line-mode` / `set-hl-line-mode` / `get-hl-line-mode` | Highlight of the line the cursor is on (Emacs `hl-line-mode` compatible) | カーソル行のハイライト（Emacs `hl-line-mode` 互換） |
+| Line Wrapping | `toggle-line-wrapping` / `set-line-wrapping` / `get-line-wrapping` | Long lines wrap at the pane edge in every buffer (off by default; one buffer at a time with `toggle-truncate-lines`) | 全バッファで長い行をペインの右端で折り返して表示（デフォルト OFF。バッファごとには `toggle-truncate-lines`） |
 | Line Numbers | `set-line-number-mode` / `get-line-number-mode` | Line numbers in the gutter (on/off) | 行番号の表示（on/off） |
 | Startup Screen | `toggle-show-startup-screen` / `set-show-startup-screen` / `get-show-startup-screen` | The welcome screen (`*elecxzy*`) shown when starting without a file; off starts with an empty `*scratch*` as before (on by default, Emacs `inhibit-startup-screen` reversed) | ファイルを指定せずに起動したときの起動画面（`*elecxzy*`）。OFF にすると従来どおり空の `*scratch*` で起動します（デフォルト ON。Emacs の `inhibit-startup-screen` の逆） |
 | File Tab Bar | `toggle-file-tabs` / `show-file-tabs` / `hide-file-tabs` / `get-show-file-tabs` | Tab bar listing open files above the editor | エディタの上に開いているファイルのタブバーを表示 |
@@ -862,7 +870,7 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Tab Width | `set-tab-width` / `get-tab-width` | Number of columns a tab occupies | タブ 1 文字分の桁数 |
 | Wrap Column | `set-wrap-column` / `get-wrap-column` | Column that `fill-paragraph` and Auto Fill Mode wrap at | `fill-paragraph` や Auto Fill Mode が折り返す桁 |
 
-> Parts of the mode line can be clicked, without moving the focus away from the text: the encoding runs `set-encoding`, the line terminator `set-line-terminator`, the mode name `set-highlight-mode`, the Git branch `toggle-git-sidebar`, the input method (`あ` / `A`) `toggle-input-method`, and the position (`L:12 C:4`) `goto-line`. The command acts on the pane whose mode line was clicked. Hovering shows which command an item runs. / モードラインの一部はクリックできます（本文からフォーカスは移りません）。エンコーディングで `set-encoding`、改行コードで `set-line-terminator`、モード名で `set-highlight-mode`、Git のブランチで `toggle-git-sidebar`、入力方式（`あ` / `A`）で `toggle-input-method`、位置（`L:12 C:4`）で `goto-line` を実行します。コマンドはクリックしたモードラインのペインに効きます。マウスを乗せると、その項目が実行するコマンドが表示されます。
+> Parts of the mode line can be clicked, without moving the focus away from the text: the encoding runs `set-encoding`, the line terminator `set-line-terminator`, the mode name `set-highlight-mode`, `Wrap` / `Word` (shown while lines wrap) `toggle-truncate-lines`, the Git branch `toggle-git-sidebar`, the input method (`あ` / `A`) `toggle-input-method`, and the position (`L:12 C:4`) `goto-line`. The command acts on the pane whose mode line was clicked. Hovering shows which command an item runs. / モードラインの一部はクリックできます（本文からフォーカスは移りません）。エンコーディングで `set-encoding`、改行コードで `set-line-terminator`、モード名で `set-highlight-mode`、`Wrap` / `Word`（折り返し中に出ます）で `toggle-truncate-lines`、Git のブランチで `toggle-git-sidebar`、入力方式（`あ` / `A`）で `toggle-input-method`、位置（`L:12 C:4`）で `goto-line` を実行します。コマンドはクリックしたモードラインのペインに効きます。マウスを乗せると、その項目が実行するコマンドが表示されます。
 
 ### Editing Behavior / 編集動作
 | Setting / 設定 | Commands / コマンド | Description (English) | 説明 (日本語) |

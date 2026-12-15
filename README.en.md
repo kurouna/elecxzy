@@ -218,7 +218,7 @@ More in [COMMANDLIST: Themes](./COMMANDLIST.md#themes--テーマ) and [Cursor & 
 <details>
 <summary><b>Is word wrap (wrapping at the window edge) supported?</b></summary>
 
-Not at the moment. Soft wrapping would complicate the coordinate calculations of the virtual rendering, costing speed and maintainability. Instead, reformat paragraphs with **`M-q` (Fill Paragraph)**, let **`auto-fill-mode`** insert newlines as you type, or use **`C-;` (Show Line Expansion)** to see a truncated line in an overlay.
+Yes. Turn on the **Line Wrapping** setting (`M-x toggle-line-wrapping`) for every buffer, or use **`M-x toggle-truncate-lines` (`C-x x t`)** for one buffer. Unlike Emacs, it is off (lines are cut off) by default. While wrapping, `C-n` / `C-p` / `C-v` / `M-v` move by screen rows and `C-a` / `C-e` / `C-k` act on the whole line, and Japanese line-breaking rules keep punctuation off the start of a row and opening brackets off its end. To wrap between words and make `C-a` / `C-e` / `C-k` act on screen rows too, use **`M-x visual-line-mode`**. A line over 10,000 characters stays on one row, and special buffers and previews are not wrapped. To insert newlines instead, use **`M-q` (Fill Paragraph)** or **`auto-fill-mode`**.
 </details>
 
 <details>
