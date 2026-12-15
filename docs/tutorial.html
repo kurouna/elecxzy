@@ -1926,13 +1926,13 @@ footer{
       <div class="card" style="margin-bottom:8px;">
         <div class="card-body">
           <p style="color:#fff;font-size:14px;font-weight:500;margin-bottom:6px;">右端での折り返し表示はできますか？</p>
-          <p>現時点では動的な折り返し（ソフトラップ）には対応していません。代替手段として、<kbd>M-q</kbd>（fill-paragraph）による整形、自動改行を行う <kbd>M-x auto-fill-mode</kbd>、または右端で切れた行を一時的に展開表示する <kbd>C-;</kbd>（Show Line Expansion）をご利用ください。</p>
+          <p>できます。全バッファで折り返すには設定 Line Wrapping（<kbd>M-x toggle-line-wrapping</kbd>）を、1 つのバッファだけなら <kbd>C-x x t</kbd>（<kbd>M-x toggle-truncate-lines</kbd>）を使います。既定は OFF（切り詰め）です。折り返し中は <kbd>C-n</kbd> / <kbd>C-p</kbd> / <kbd>C-v</kbd> / <kbd>M-v</kbd> が表示行で動き、句読点が行頭に、始め括弧が行末に来ないよう禁則処理をします。英文を単語の途中で切らずに折るには <kbd>M-x visual-line-mode</kbd> を使います。改行を入れて整形したいときは <kbd>M-q</kbd>（fill-paragraph）や <kbd>M-x auto-fill-mode</kbd> を使います。</p>
         </div>
       </div>
       <div class="card" style="margin-bottom:8px;">
         <div class="card-body">
           <p style="color:#fff;font-size:14px;font-weight:500;margin-bottom:6px;">チルトホイールで水平スクロールできません。</p>
-          <p>Logi Options などのマウスユーティリティが水平スクロール信号をブロックしている場合があります。<strong style="color:#e2e8f0;">Shift + ホイール回転</strong>で水平スクロールが可能です。</p>
+          <p>Logi Options などのマウスユーティリティが水平スクロール信号をブロックしている場合があります。<strong style="color:#e2e8f0;">Shift + ホイール回転</strong>で水平スクロールが可能です（行を折り返していないとき。折り返し中は横にスクロールしません）。</p>
         </div>
       </div>
       <div class="card">
