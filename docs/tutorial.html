@@ -569,7 +569,7 @@ footer{
           </table>
         </div>
       </div>
-      <div class="note info"><span>💡</span><span>日本語を含むバッファでは、検索は <strong>migemo 風</strong>になります。<code>kisha</code> のように小文字のローマ字を打つと、きしゃ・キシャと、同梱の Mozc が変換する漢字（記者・汽車など）にも一致します。日本語入力の設定（Windows の IME / 同梱の Mozc）に依らず働き、問いに <code>Migemo I-search</code> と出ます。漢字を探すのは読みが 2 文字以上のときです（<code>ki</code> は き・キ だけ）。大文字を含めると今までどおりの文字列の検索です。<kbd>M-x toggle-migemo-search</kbd> で OFF にできます。</span></div>
+      <div class="note info"><span>💡</span><span>日本語を含むバッファでは、検索は <strong>migemo 風</strong>になります。<code>kisha</code> のように小文字のローマ字を打つと、きしゃ・キシャと、同梱の Mozc が変換する漢字（記者・汽車など）にも一致します。IME で確定したひらがな（<code>さがす</code>）も、そのカタカナと漢字（探す）に一致します（そのため、ひらがなだけを厳密に探すには OFF にします）。日本語入力の設定（Windows の IME / 同梱の Mozc）に依らず働き、問いに <code>Migemo I-search</code> と出ます。漢字を探すのは読みが 2 文字以上のときです（<code>ki</code> は き・キ だけ）。大文字を含めると今までどおりの文字列の検索です。<kbd>M-x toggle-migemo-search</kbd> で OFF にできます。</span></div>
       <div class="note info"><span>💡</span><span>検索中（isearch）に <kbd>C-'</kbd> を押すと、現在の検索クエリを引き継いだまま <strong>Avy ジャンプ</strong> へ移行できます。大量の検索結果の中から目的の場所へ数ストロークでジャンプしたい時に非常に便利です。</span></div>
       <div class="card">
         <div class="card-hd">置換</div>
@@ -986,6 +986,7 @@ footer{
                 <tr><td><kbd>M-x version</kbd></td><td class="desc">バージョン情報を表示します</td></tr>
                 <tr><td><kbd>M-x elecxzy-uptime</kbd></td><td class="desc">この elecxzy 起動からの経過時間を表示します（Emacs <code>emacs-uptime</code> 互換）</td></tr>
                 <tr><td><kbd>M-h</kbd></td><td class="desc">コマンド名か説明が一致するコマンドを <code>*Apropos*</code> バッファに一覧表示します（<kbd>Enter</kbd> でカーソル行のコマンドを実行）</td></tr>
+                <tr><td><kbd>M-x where-is</kbd></td><td class="desc">コマンドを実行するキーを表示します（今のバッファでだけ効くキーも含みます）</td></tr>
                 <tr><td><kbd>C-x =</kbd></td><td class="desc">カーソル位置の文字とその文字コード、バッファ内の位置を表示します</td></tr>
               </tbody>
             </table>
