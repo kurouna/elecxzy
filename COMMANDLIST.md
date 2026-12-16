@@ -85,7 +85,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 ### Running Commands / コマンドの実行
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
-| `M-x` | `execute-extended-command` | Execute a command by name (with completion) | コマンド名を指定して実行します（補完候補あり） |
+| `M-x` | `execute-extended-command` | Execute a command by name; candidates match words anywhere in the name, in any order | コマンド名を指定して実行します（候補は名前の途中にも、空白で区切った語の順不同でも一致） |
 | `C-u` | `universal-argument` | Provide a numeric argument for the next command | 次に実行するコマンドに引数（数値）を渡します |
 | `C-u C-u ...` | — | Multiply universal argument (4, 16, 64...) | 引数を累積（4, 16, 64倍...）させます |
 | `C-g` | `keyboard-quit` | Cancel current command or operation | コマンドや操作を中断します |
@@ -99,6 +99,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `M-x` | `version` | Show version information | バージョン情報を表示します |
 | `M-x` | `elecxzy-uptime` | Show uptime since this elecxzy instance was started (Emacs `emacs-uptime` compatible) | この elecxzy 起動からの経過時間を表示します (Emacs `emacs-uptime` 互換) |
 | `M-h` | `apropos-command` | List commands whose name or description matches a string in an `*Apropos*` buffer (`Enter` runs the command on the cursor line) | コマンド名か説明が一致するコマンドを `*Apropos*` バッファに一覧表示します（`Enter` でカーソル行のコマンドを実行） |
+| `M-x` | `where-is` | Show in the echo area which keys run a command, including keys that work only in the current buffer | コマンドを実行するキーをエコー領域に表示します（今のバッファだけで効くキーも） |
 | `C-x =` | `what-cursor-position` | Show the character at point with its code point, and the position in the buffer | カーソル位置の文字とその文字コード、バッファ内の位置を表示します |
 
 ## Files / ファイル
@@ -498,6 +499,8 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `C-u -1 C-l` | `recenter` | Scroll so cursor is at the bottom of the window | カーソル行を画面の一番下に配置します |
 | `C-u n C-l` | `recenter` | Scroll so cursor is at the n-th line from the top | カーソル行を画面上から n 行目に配置します |
 
+> In Markdown / HTML / Text previews, which have no cursor, `C-l` works on the last place found with `C-s` / `C-r` or chosen with `consult-line` (the start or the end after `M-<` / `M->`); once that place has scrolled off the screen (`C-v`, `C-n`, the wheel…), on the screen line nearest to it, as Emacs moves the point into the window. / カーソルの無い Markdown / HTML / Text プレビューでは、`C-l` は `C-s` / `C-r` で最後に見つけた位置か `consult-line` で選んだ行（`M-<` / `M->` の後は先頭・末尾）を基準にします。その位置が `C-v`・`C-n`・ホイールなどで画面の外に出ていれば、Emacs が point を画面内に移すのと同じく、それに近い画面端の行を基準にします。
+
 ### Jumping / ジャンプ
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
@@ -884,7 +887,7 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | Save Place Mode | `save-place-mode` / `set-save-place-mode` / `get-save-place-mode` | Reopening a file returns the cursor to where you left it (on by default) | ファイルを開き直したとき前回のカーソル位置へ戻す（デフォルト ON） |
 | Auto Window Prefer Longest Edge | `split-window-prefer-longest` / `set-split-window-prefer-longest` / `get-split-window-prefer-longest` | Automatic splits divide along the longer edge (Emacs 31.1 compatible) | 自動分割で長辺方向を優先する（Emacs 31.1 互換） |
 | Case Sensitive Search | `set-case-sensitive-search` / `get-case-sensitive-search` | Whether search distinguishes upper and lower case | 検索で大文字小文字を区別するかどうか |
-| Migemo Search | `toggle-migemo-search` / `set-migemo-search` / `get-migemo-search` | Lowercase romaji in `C-s` / `C-r` also matches its hiragana, katakana and kanji (candidates from the bundled Mozc, whatever the Japanese input method), in buffers that contain Japanese; the prompt shows `Migemo I-search` (on by default) | `C-s` / `C-r` で小文字のローマ字を打つと、その読みのひらがな・カタカナと漢字にも一致する（漢字は同梱の Mozc の変換候補。日本語入力の設定に依らない）。日本語を含むバッファで働き、問いに `Migemo I-search` と出る（デフォルト ON） |
+| Migemo Search | `toggle-migemo-search` / `set-migemo-search` / `get-migemo-search` | Lowercase romaji in `C-s` / `C-r` also matches its hiragana, katakana and kanji (candidates from the bundled Mozc, whatever the Japanese input method), and hiragana typed through the IME (さがす) matches its katakana and kanji (探す; turn it off to find hiragana exactly), in buffers that contain Japanese; the prompt shows `Migemo I-search` (on by default) | `C-s` / `C-r` で小文字のローマ字を打つと、その読みのひらがな・カタカナと漢字にも一致する（漢字は同梱の Mozc の変換候補。日本語入力の設定に依らない）。IME で確定したひらがな（さがす）も、そのカタカナと漢字（探す）に一致する（ひらがなだけを厳密に探すには OFF にする）。日本語を含むバッファで働き、問いに `Migemo I-search` と出る（デフォルト ON） |
 | Kill Ring Size | `set-kill-ring-max` / `get-kill-ring-max` | Maximum number of entries kept in the kill ring | キルリングの最大保持件数 |
 | Undo Limit | `set-max-undo-limit` / `get-max-undo-limit` | Maximum number of undo steps kept per buffer | バッファごとに保持する最大 Undo 回数 |
 
