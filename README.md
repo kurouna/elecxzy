@@ -48,6 +48,7 @@ https://github.com/user-attachments/assets/ea817cb4-85c9-4225-9425-5c61915823ab
 - Emacs のキー操作：キルリング（`C-w` / `M-w` / `C-y` / `M-y`）、マーク、レジスタ、矩形編集、キーボードマクロ、`zap-to-char`、`align-regexp`、`delete-duplicate-lines` など
 - `dabbrev-expand`（`M-/`）と、入力中に候補を薄く出す Completion Preview Mode
 - 括弧の自動補完（Electric Pair）、改行時の自動字下げ（Electric Indent）、再インデント（`C-M-\`）、行単位のコメント（`C-x C-;`）、段落整形（`M-q`）
+- 長い行をペインの右端で折り返して表示（日本語の禁則処理つき、バッファごとに `C-x x t` で切り替え）
 - ミニバッファの電卓（`C-x * q`）：選択範囲の合計・平均・統計、進数変換、`3百万` のような日本語の数の読み取り、分数の厳密計算まで
 - 60 種類以上のメジャーモード。開いたファイルの拡張子から自動で選びます
 
@@ -224,7 +225,7 @@ https://github.com/user-attachments/assets/ea817cb4-85c9-4225-9425-5c61915823ab
 <details>
 <summary><b>マウスのチルトホイールを倒しても水平スクロールしません。</b></summary>
 
-一部のマウスユーティリティ（例：Logi Options）が、知らないアプリへの水平スクロールの信号を止めることがあります。**Shift キーを押しながらホイールを縦に回す**と、水平にスクロールできます。
+一部のマウスユーティリティ（例：Logi Options）が、知らないアプリへの水平スクロールの信号を止めることがあります。**Shift キーを押しながらホイールを縦に回す**と、水平にスクロールできます（行を折り返していないとき。折り返し中は横にスクロールしません）。
 </details>
 
 <details>

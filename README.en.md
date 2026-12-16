@@ -48,6 +48,7 @@ The [tutorial](https://kurouna.github.io/elecxzy/tutorial.html) walks through th
 - Emacs editing: the kill ring (`C-w` / `M-w` / `C-y` / `M-y`), the mark, registers, rectangles, keyboard macros, `zap-to-char`, `align-regexp`, `delete-duplicate-lines` and more
 - `dabbrev-expand` (`M-/`) and Completion Preview Mode, which shows the rest of a word in grey as you type
 - Electric Pair, Electric Indent, re-indentation (`C-M-\`), line commenting (`C-x C-;`) and paragraph filling (`M-q`)
+- Long lines can wrap at the pane edge, with Japanese line-breaking rules (`C-x x t` toggles it per buffer)
 - A minibuffer calculator (`C-x * q`): sums, means and statistics of the region, base conversion, Japanese amounts such as `3百万`, and exact fractions
 - Over 60 major modes, chosen from the file extension
 
@@ -224,7 +225,7 @@ Yes. Turn on the **Line Wrapping** setting (`M-x toggle-line-wrapping`) for ever
 <details>
 <summary><b>Horizontal scrolling with my mouse tilt-wheel doesn't work.</b></summary>
 
-Some mouse utilities (e.g. Logi Options) block horizontal scroll signals for applications they do not recognize. Hold **Shift** while turning the vertical wheel to scroll horizontally.
+Some mouse utilities (e.g. Logi Options) block horizontal scroll signals for applications they do not recognize. Hold **Shift** while turning the vertical wheel to scroll horizontally (when lines are not wrapped; wrapped lines do not scroll sideways).
 </details>
 
 <details>
