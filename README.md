@@ -113,7 +113,7 @@ https://github.com/user-attachments/assets/ea817cb4-85c9-4225-9425-5c61915823ab
 
 ### プレビューと取り込み
 
-- Markdown / HTML / テキストのライブプレビュー。Markdown は GitHub 風の表・タスクリスト・脚注に対応します
+- Markdown / HTML / テキストのライブプレビュー。Markdown は GitHub 風の表・タスクリスト・脚注と、Mermaid の図（` ```mermaid `）に対応します
 - PDF、Word（`.docx`）、Excel（`.xlsx`）からテキストを取り出して、読み取り専用で開きます（50MB まで）
 - 選択できる文字のままの PDF 出力（`M-x export-buffer-to-pdf`）と印刷（`M-x print-buffer`）
 

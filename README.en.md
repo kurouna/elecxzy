@@ -113,7 +113,7 @@ More in [COMMANDLIST: Input Method](./COMMANDLIST.md#input-method--入力メソ�
 
 ### Preview & import
 
-- Live preview for Markdown, HTML and plain text; the Markdown preview renders GitHub-style tables, task lists and footnotes
+- Live preview for Markdown, HTML and plain text; the Markdown preview renders GitHub-style tables, task lists, footnotes and Mermaid diagrams (` ```mermaid `)
 - Plain text extracted from PDF, Word (`.docx`) and Excel (`.xlsx`) files, opened read-only (up to 50MB)
 - PDF export that keeps the text selectable (`M-x export-buffer-to-pdf`) and printing (`M-x print-buffer`)
 
