@@ -1040,6 +1040,7 @@ footer{
                 <tr><td><kbd>C-p</kbd> / <kbd>up</kbd></td><td class="desc">前の行に移動します</td></tr>
                 <tr><td><kbd>C-a</kbd> / <kbd>home</kbd></td><td class="desc">行頭に移動します</td></tr>
                 <tr><td><kbd>C-e</kbd> / <kbd>end</kbd></td><td class="desc">行末に移動します</td></tr>
+                <tr><td><kbd>M-x next-logical-line</kbd> / <kbd>M-x previous-logical-line</kbd></td><td class="desc">折り返した行の続きを飛ばして、次 / 前の行へ移動します</td></tr>
                 <tr><td><kbd>M-m</kbd></td><td class="desc">行頭の空白を飛ばして、最初の中身のある文字へ移動します</td></tr>
                 <tr><td><kbd>M-f</kbd></td><td class="desc">1単語分右に移動します</td></tr>
                 <tr><td><kbd>M-b</kbd></td><td class="desc">1単語分左に移動します</td></tr>
@@ -1093,6 +1094,8 @@ footer{
                 <tr><td><kbd>M-backspace</kbd></td><td class="desc">前の単語をキルします</td></tr>
                 <tr><td><kbd>M-q</kbd></td><td class="desc">段落を折り返し幅に合わせて整形(ハードラップ)します</td></tr>
                 <tr><td><kbd>M-x auto-fill-mode</kbd></td><td class="desc">自動改行モード (Auto Fill Mode) を切り替えます</td></tr>
+                <tr><td><kbd>C-x x t</kbd> / <kbd>M-x toggle-truncate-lines</kbd></td><td class="desc">このバッファだけ、長い行をペインの右端で折り返して表示するか、切り詰めるかを切り替えます（改行は入れません）</td></tr>
+                <tr><td><kbd>M-x visual-line-mode</kbd></td><td class="desc">このバッファの長い行を単語の途中で切らずに折り返し、<kbd>C-a</kbd> / <kbd>C-e</kbd> / <kbd>C-k</kbd> を表示行に効かせます</td></tr>
                 <tr><td><kbd>Insert</kbd> / <kbd>M-x toggle-overwrite-mode</kbd></td><td class="desc">上書きモード (Overwrite Mode) を切り替えます</td></tr>
                 <tr><td><kbd>C-o</kbd></td><td class="desc">カーソル位置に改行を挿入します</td></tr>
                 <tr><td><kbd>C-x C-o</kbd></td><td class="desc">カーソル周辺の空行を1行だけ残します。単独の空行なら削除し、中身のある行では直後に続く空行を削除します</td></tr>
@@ -1807,6 +1810,7 @@ footer{
                 <tr><td><kbd>M-x set-macro-vfx</kbd></td><td class="desc">マクロ実行時の視覚効果（VFX）の有効・無効を設定します</td></tr>
                 <tr><td><kbd>M-x set-smooth-cursor</kbd></td><td class="desc">ヒュンヒュンカーソル（滑らかな移動）の有効・無効を設定します</td></tr>
                 <tr><td><kbd>M-x set-tab-width</kbd></td><td class="desc">タブ幅を設定します</td></tr>
+                <tr><td><kbd>M-x toggle-line-wrapping</kbd></td><td class="desc">全バッファで長い行を折り返して表示するかを切り替えます（既定は OFF）</td></tr>
                 <tr><td><kbd>C-x f</kbd> / <kbd>M-x set-wrap-column</kbd></td><td class="desc">折り返し幅を設定します（<kbd>C-u</kbd> で現在の桁、<kbd>C-u n</kbd> で n）</td></tr>
               </tbody>
             </table>
