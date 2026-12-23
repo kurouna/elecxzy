@@ -137,13 +137,16 @@ export const APPS = [
     },
 ];
 
-export function resolveApps(only) {
+/**
+ * --only で絞った定義に、入っているかと版を足す。版は PowerShell を 1 回ずつ起こして読むので遅い
+ * (入っているエディタ 1 つにつき 1 秒以上)。テストは readVersion を差し替えて起こさない。
+ */
+export function resolveApps(only, { readVersion = fileVersion } = {}) {
     const want = only ? new Set(only.split(',')) : null;
-    return APPS.filter((a) => !want || want.has(a.id)).map((a) => ({
-        ...a,
-        installed: fs.existsSync(a.exe),
-        version: fs.existsSync(a.exe) ? fileVersion(a.exe) : null,
-    }));
+    return APPS.filter((a) => !want || want.has(a.id)).map((a) => {
+        const installed = fs.existsSync(a.exe);
+        return { ...a, installed, version: installed ? readVersion(a.exe) : null };
+    });
 }
 
 export { VK };

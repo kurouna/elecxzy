@@ -4,7 +4,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { diff } from './win32.mjs';
 import { findTextBand, edges, textOf } from './compare.mjs';
 import { normalizeVersion, resolveApps, APPS } from './apps.mjs';
@@ -121,7 +121,8 @@ describe('apps', () => {
     });
 
     it('--only で絞り、どのエディタも 6 つの操作のキーを持つ', () => {
-        expect(resolveApps('zed,emacs').map((a) => a.id)).toEqual(['zed', 'emacs']);
+        // 版は読まない: 入っているエディタごとに PowerShell が起きて、負荷が高いと 5 秒の制限を越える。
+        expect(resolveApps('zed,emacs', { readVersion: () => null }).map((a) => a.id)).toEqual(['zed', 'emacs']);
         for (const a of APPS) {
             for (const op of ['pageDown', 'pageUp', 'toStart', 'paste', 'undo', 'redo']) {
                 expect(a.keys[op], `${a.id}.${op}`).toBeTruthy();
