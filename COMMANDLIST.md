@@ -820,6 +820,8 @@ A major mode decides how the buffer is syntax-highlighted and outlined. It is ch
 | `C-c p` | `print-buffer` | Print active buffer | 現在のバッファを印刷します |
 | `M-x` | `export-buffer-to-pdf` | Save the active buffer as a PDF whose text stays selectable; with a prefix argument the destination is typed in the minibuffer instead of a save dialog | 現在のバッファを、文字を選択できる PDF として保存します。前置引数を付けると保存ダイアログではなくミニバッファで保存先を指定します |
 
+> Hovering a code block in the Markdown preview shows a copy button at its top right. It copies the code as displayed, without trailing newlines, to the kill ring and to the system clipboard, even when Clipboard Integration is off. / Markdown プレビューのコードブロックにマウスを乗せると、右上にコピーボタンが出ます。見えているとおりのコードを、末尾の改行を除いて、kill-ring と OS のクリップボードに入れます（設定 Clipboard Integration が OFF でもクリップボードに入ります）。
+
 ### Web (Experimental / 実験的)
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
