@@ -560,6 +560,7 @@ footer{
             <tbody>
               <tr><td><kbd>C-s</kbd></td><td class="desc">前方検索を開始</td></tr>
               <tr><td><kbd>C-r</kbd></td><td class="desc">後方検索を開始</td></tr>
+              <tr><td><kbd>C-M-s</kbd> / <kbd>C-M-r</kbd></td><td class="desc">正規表現で前方 / 後方検索を開始</td></tr>
               <tr><td><kbd>C-s</kbd> (検索中)</td><td class="desc">次の一致へ (見つからなかったあとは先頭から探し直す)</td></tr>
               <tr><td><kbd>C-r</kbd> (検索中)</td><td class="desc">前の一致へ (見つからなかったあとは末尾から探し直す)</td></tr>
               <tr><td><kbd>C-'</kbd> (検索中)</td><td class="desc">現在の検索クエリで Avy ジャンプへ移行</td></tr>
@@ -578,6 +579,7 @@ footer{
             <thead><tr><th>キー / コマンド</th><th>動作</th></tr></thead>
             <tbody>
               <tr><td><kbd>M-%</kbd></td><td class="desc">対話的置換 — y/n/!/q で1件ずつ確認</td></tr>
+              <tr><td><kbd>C-M-%</kbd></td><td class="desc">正規表現の対話的置換 — 置換後の文字列に <code>\1</code>〜<code>\9</code>・<code>\&amp;</code> が使えます</td></tr>
               <tr><td><kbd>M-x replace-string</kbd></td><td class="desc">カーソル以降を一括置換</td></tr>
               <tr><td><kbd>M-x replace-string-buffer</kbd></td><td class="desc">バッファ全体を一括置換</td></tr>
               <tr><td><kbd>M-s o</kbd></td><td class="desc">バッファ内の一致行を <code>*Occur*</code> に一覧表示（<kbd>Enter</kbd> で該当行へジャンプ）</td></tr>
@@ -588,6 +590,7 @@ footer{
           </table>
         </div>
       </div>
+      <div class="note warn"><span>⚠️</span><span><code>(a+)+$</code> のように繰り返しをさらに繰り返す正規表現は、本文によっては非常に時間がかかり、終わるまで画面が固まります（<kbd>C-g</kbd> でも止められません）。<kbd>C-M-s</kbd>・<kbd>C-M-r</kbd>・<kbd>C-M-%</kbd> と <kbd>M-x keep-lines</kbd>・<kbd>flush-lines</kbd>・<kbd>align-regexp</kbd> が対象です。<code>a+$</code> のように入れ子にせずに書き、複雑な式を試す前には保存してください。</span></div>
     </div>
 
     <!-- 5 -->
@@ -1144,6 +1147,8 @@ footer{
                 <tr><td><kbd>C-u M-x delete-duplicate-lines</kbd></td><td class="desc">最初ではなく最後の 1 つを残します</td></tr>
                 <tr><td><kbd>C-u C-u M-x delete-duplicate-lines</kbd></td><td class="desc">隣り合った重複だけを削除します（<code>uniq</code> 相当）</td></tr>
                 <tr><td><kbd>C-u C-u C-u M-x delete-duplicate-lines</kbd></td><td class="desc">空行は重複していても残します</td></tr>
+                <tr><td><kbd>M-x keep-lines</kbd></td><td class="desc">入力した JavaScript の正規表現に一致する行だけを残し、ほかの行を削除します。対象は選択範囲の中、選択が無ければカーソルから末尾までです（ログに <code>error|warn</code> など）</td></tr>
+                <tr><td><kbd>M-x flush-lines</kbd></td><td class="desc">入力した JavaScript の正規表現に一致する行を削除します。対象は選択範囲の中、選択が無ければカーソルから末尾までです（<code>^$</code> で空行を削除）</td></tr>
                 <tr><td><kbd>M-x align-regexp</kbd></td><td class="desc">入力した正規表現の最初のマッチが同じ桁に来るよう、選択範囲の行を揃えます（<code>=</code>、<code>:</code>、<code>//</code> など）</td></tr>
                 <tr><td><kbd>C-x * q</kbd></td><td class="desc">ミニバッファで数式を尋ね、結果をエコー行に表示します（<kbd>C-u</kbd> を付けるとカーソル位置に挿入します）</td></tr>
                 <tr><td><kbd>C-x * q</kbd> の式</td><td class="desc">四則・<code>^</code>・ビット演算・階乗・16 進 / 2 進 / 8 進リテラル・<code>sqrt</code> などの関数に加え、定数 <code>pi</code> <code>e</code> <code>tau</code> <code>phi</code>、割合の <code>percent</code> <code>permille</code> <code>bp</code>、桁の <code>man</code> <code>oku</code> <code>cho</code> <code>k</code> <code>thousand</code> <code>million</code> <code>billion</code> <code>trillion</code>、データ量の <code>kb</code>〜<code>tb</code> と <code>kib</code>〜<code>tib</code>、秒で表す時間の <code>minute</code> <code>hour</code> <code>day</code> <code>week</code>、面積の <code>tsubo</code>、直前の答えの <code>ans</code> が使えます。<code>3百万</code> <code>5千</code> <code>1,500万</code> のように数字の後ろに位を付けた表記も 1 つの数値として読みます（位として読むのは直前に数字があるときだけなので、「千葉」の千は地の文のままです）。<code>1,000 + 2,310</code> のような 3 桁区切りも読みます（関数の括弧の中ではカンマは引数の区切りです）</td></tr>
@@ -1265,7 +1270,10 @@ footer{
               <tbody>
                 <tr><td><kbd>C-s</kbd></td><td class="desc">前方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと先頭から探し直します (`C-'` で Avy ジャンプへ移行可能)</td></tr>
                 <tr><td><kbd>C-r</kbd></td><td class="desc">後方インクリメンタル検索を開始します。見つからなかったあとにもう一度押すと末尾から探し直します (`C-'` で Avy ジャンプへ移行可能)</td></tr>
+                <tr><td><kbd>C-M-s</kbd></td><td class="desc">JavaScript の正規表現で前方インクリメンタル検索を開始します。<code>^</code> と <code>$</code> は行ごとに一致します。式が書きかけの間は <code>[incomplete]</code> と出ます（プレビューでは使えません）</td></tr>
+                <tr><td><kbd>C-M-r</kbd></td><td class="desc">JavaScript の正規表現で後方インクリメンタル検索を開始します</td></tr>
                 <tr><td><kbd>M-%</kbd></td><td class="desc">対話的な文字列置換（y/n/!/q）を実行します</td></tr>
+                <tr><td><kbd>C-M-%</kbd></td><td class="desc">正規表現の対話的な置換を、カーソルから後ろに実行します。置換後の文字列では <code>\1</code>〜<code>\9</code> がグループ、<code>\&amp;</code> が一致した全体、<code>\n</code> が改行になります。<code>^</code> と <code>$</code> は行ごとに一致し、<code>\n</code> で行をまたぐこともできます</td></tr>
                 <tr><td><kbd>M-s o</kbd></td><td class="desc">現在のバッファ内で一致する行を <code>*Occur*</code> バッファに一覧表示します（<kbd>Enter</kbd> でカーソル行に対応する行へジャンプ）</td></tr>
                 <tr><td><kbd>M-s l</kbd></td><td class="desc">バッファの行をミニバッファでライブ絞り込みしてジャンプします（空白区切りの AND 検索。<kbd>C-n</kbd>/<kbd>C-p</kbd> で候補を移動するたびに本文をプレビュー、<kbd>Enter</kbd> で確定、<kbd>C-g</kbd> で元の位置へ復帰、<kbd>C-'</kbd> で Avy へ移行。候補表示は一度に最大 300 件）</td></tr>
                 <tr><td><kbd>M-x grep</kbd></td><td class="desc">フォルダの下のファイルを JavaScript の正規表現で検索します。検索語 → ファイル名 → フォルダの順に尋ね、ファイルごとに文字コードを判定します。検索語に大文字が無ければ大文字小文字を区別せず、ファイル名を空にすると全部のファイルを探します。<code>*grep*</code> はファイル名・行番号・一致に色を付けます（<kbd>C-u</kbd> で入力した文字列そのものを探す。<kbd>Enter</kbd> でカーソル行に対応するファイル・行へジャンプ）</td></tr>
