@@ -25,7 +25,7 @@ const VK = {
  */
 const k = (vk, ...mods) => [vk, mods];
 
-/** Emacs 風のキー (elecxzy と Emacs)。 */
+/** Emacs 風のキー (elecxzy・elecxide・Emacs)。 */
 const EMACS_KEYS = {
     pageDown: [k(VK.V, 'ctrl')],
     pageUp: [k(VK.V, 'alt')],
@@ -65,6 +65,15 @@ export const APPS = [
         exe: path.join(LOCAL, 'Programs', 'elecxzy', 'elecxzy.exe'),
         // --user-data-dir: 普段の elecxzy の設定・履歴と、多重起動の鍵を分ける。
         args: (profile, file) => [`--user-data-dir=${profile}`, file],
+        keys: { ...EMACS_KEYS, redo: [k(VK.UNDERSCORE, 'alt', 'shift')] }, // M-_
+    },
+    {
+        id: 'elecxide',
+        name: 'elecxide',
+        exe: path.join(LOCAL, 'Programs', 'elecxide', 'elecxide.exe'),
+        // --config-dir: 設定・履歴・日本語変換の学習の置き場所を使い捨てにする。引数は「名前 フォルダ」の 2 つに分けて渡す
+        // (`--config-dir=…` はファイル名と読まれ、普段の設定のまま起動してしまう)。
+        args: (profile, file) => ['--config-dir', profile, file],
         keys: { ...EMACS_KEYS, redo: [k(VK.UNDERSCORE, 'alt', 'shift')] }, // M-_
     },
     {

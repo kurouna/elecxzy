@@ -1,6 +1,6 @@
 # エディタの比較ベンチ
 
-インストール済みの elecxzy・Visual Studio Code・Zed・GNU Emacs を、同じ物差しで比べます。
+インストール済みの elecxzy・elecxide・Visual Studio Code・Zed・GNU Emacs を、同じ物差しで比べます。
 最新の結果は [RESULTS.md](RESULTS.md) (`npm run bench:compare` が作るので、手で編集しないでください)。
 
 elecxzy の版ごとの細かい推移は、ページの中から測る実機ベンチの担当です (リリースごとに `benchmark-<タグ>.html` を
@@ -13,8 +13,8 @@ elecxzy の版ごとの細かい推移は、ページの中から測る実機ベ
 ## 走らせ方
 
 ```powershell
-npm run bench:compare                          # 入っているものを全部 (20〜25 分)
-npm run bench:compare -- --only elecxzy,zed    # 一部だけ (elecxzy / vscode / zed / emacs)
+npm run bench:compare                          # 入っているものを全部 (30〜35 分)
+npm run bench:compare -- --only elecxzy,zed    # 一部だけ (elecxzy / elecxide / vscode / zed / emacs)
 npm run bench:compare -- --quick               # 回数を減らした試し走り。保存しない (benchmark/.out/)
 npm run bench:compare -- --no-save             # 普通に測るが保存しない
 ```
@@ -36,6 +36,7 @@ npm run bench:compare -- --no-save             # 普通に測るが保存しな�
 | エディタ | 起動のしかた | 既定から変えたこと |
 |:---|:---|:---|
 | elecxzy | インストール版、`--user-data-dir` を使い捨てに | なし |
+| elecxide | インストール版、`--config-dir` を使い捨てに | なし |
 | VS Code | `--user-data-dir` と空の `--extensions-dir` (拡張機能なし、同期はオフのまま) | ワークスペースの信頼の確認、ようこそ画面、更新の確認、テレメトリ、AI の機能とその側のパネル (初回に開いて画面を動かす) |
 | Zed | `--user-data-dir` を使い捨てに (素の状態) | 開いたフォルダを信頼するかの確認、テレメトリ |
 | Emacs | `emacs -Q` (個人の設定を読まない) | 10MB 以上のファイルを開くときの「本当に開くか」の問い |
@@ -50,14 +51,14 @@ npm run bench:compare -- --no-save             # 普通に測るが保存しな�
 | 起動 | 小さなファイル (2 万字) を指定して起動。ウィンドウが出るまで、本文の文字が出るまで、画面が落ち着くまで | 空打ち 1 回 + 5 回の中央値 |
 | 大きなファイルを開く | 10MB・50MB のファイルを指定して起動し、本文の文字が出るまで | 3 回の中央値 |
 | 打鍵 | 空のファイルに 1 字打ってから、その行の画面が変わるまで | 100 回 (p50 / p95) |
-| ページ送り・戻り | 1MB のファイルで、各エディタのページのキー (elecxzy・Emacs は C-v / M-v、VS Code・Zed は PageDown / PageUp) | 各 30 回 |
+| ページ送り・戻り | 1MB のファイルで、各エディタのページのキー (elecxzy・elecxide・Emacs は C-v / M-v、VS Code・Zed は PageDown / PageUp) | 各 30 回 |
 | 貼り付け・undo・redo | 1MB をクリップボードに入れ、ファイルの先頭に貼る → undo → redo → 戻す | 10 回 |
 | メモリ | 起動して落ち着いた 3 秒後、50MB を開いた 3 秒後。そのエディタの全プロセスの private bytes の合計 | 1 回 |
 | 待機中の CPU | 起動して落ち着いてから 15 秒待ち、その後の 30 秒。全プロセスの合計 (1 コア = 100%) | 1 回 |
 
 ### 外から測る
 
-Zed はネイティブのアプリで、ページの中からは測れません。そこで 4 つとも同じように外から測ります。
+elecxide と Zed はネイティブのアプリで、ページの中からは測れません。そこで 5 つとも同じように外から測ります。
 
 - キーは `SendInput` (OS の入力の入口) で送り、時刻はその直前に取ります。
 - 結果は Windows が合成した画面 (デスクトップの DC) を GDI の `BitBlt` で読みます。この読み取りは垂直同期に揃う
@@ -84,7 +85,7 @@ Zed はネイティブのアプリで、ページの中からは測れません�
 
 - **elecxzy のページ送り** (`C-v` / `M-v`): 1 画面ではなく、カーソルを 20 行動かします。カーソルが画面の外に出るまで
   表示は動かないので、向きを変えた直後も含め、どのエディタも 3 回空打ちして表示が動き始めてから測ります。
-  1 回で動く量はエディタごとに違います (VS Code・Zed・Emacs は 1 画面、elecxzy は 20 行)。
+  1 回で動く量はエディタごとに違います (elecxide・VS Code・Zed・Emacs は 1 画面、elecxzy は 20 行)。
 - **貼り付け**: ファイルと違う字面の 1MB を、ベンチがクリップボードに入れます。コピー自体は画面に何も出ないので、
   時間を測れません。同じ字面を貼ると、貼る前と後の画面が同じに見えることがあります (末尾に全体を貼った場合や、
   Emacs の redo のあとはカーソルが貼った文字列の先頭に戻る)。

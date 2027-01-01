@@ -1,11 +1,11 @@
 /**
- * インストール済みのエディタ (elecxzy・VS Code・Zed・Emacs) を同じ物差しで比べる。
+ * インストール済みのエディタ (elecxzy・elecxide・VS Code・Zed・Emacs) を同じ物差しで比べる。
  *
  *   npm run bench:compare                       # 入っているものを全部
  *   npm run bench:compare -- --only zed,emacs   # 一部だけ
  *   npm run bench:compare -- --quick            # 回数を減らした試し走り (保存しない)
  *
- * ページの中からは測れないエディタ (Zed はネイティブ) があるので、すべて外から測る: 実キーを SendInput で
+ * ページの中からは測れないエディタ (elecxide と Zed はネイティブ) があるので、すべて外から測る: 実キーを SendInput で
  * 送り、Windows が合成した画面を GDI で読んで、変わるまでの時間を見る。画面の読み取りは垂直同期に揃う
  * (1 回 16.7ms 前後) ので、時間の分解能は 1 フレーム。測り方の詳細と注意は README.md。
  *
@@ -46,13 +46,24 @@ const w = new Proxy({}, { get: (_, k) => (api ??= win32())[k] });
 const WORDS = ['alpha', 'bravo', 'charlie', 'delta', 'echo', 'foxtrot', 'golf', 'hotel', 'india', 'juliet', 'kilo', 'lima'];
 const PASTE_WORDS = ['mike', 'november', 'oscar', 'papa', 'quebec', 'romeo', 'sierra', 'tango', 'uniform', 'victor', 'whiskey', 'zulu'];
 
-/** 1 行 80 字前後の ASCII の行を bytes ぶん。中身は毎回同じ。 */
+/** 番号から決まる、繰り返しの見えない数 (32 ビットの混ぜ方は MurmurHash3 の仕上げ)。 */
+function scatter(n) {
+    let h = n + 1;
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+}
+
+/**
+ * 1 行 80 字前後の ASCII の行を bytes ぶん。中身は毎回同じ。
+ * 単語の並びは行ごとに散らす: 決まった行数で繰り返すと、1 画面がその倍数のエディタでは、送っても画面が変わらない。
+ */
 export function textOf(bytes, { head = 'line', words = WORDS } = {}) {
     const out = [];
     let size = 0;
     for (let i = 0; size < bytes; i++) {
         const parts = [`${head} ${String(i).padStart(7, '0')}`];
-        for (let j = 0; j < 10; j++) parts.push(words[(i * 7 + j * 3) % words.length]);
+        for (let j = 0; j < 10; j++) parts.push(words[scatter(i * 10 + j) % words.length]);
         const line = parts.join(' ') + '\n';
         out.push(line);
         size += line.length;

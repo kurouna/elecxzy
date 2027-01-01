@@ -142,6 +142,11 @@ describe('apps', () => {
             else expect(args.join(' ')).toContain('C:\\tmp\\profile');
         }
     });
+
+    it('elecxide の --config-dir は、フォルダと別の引数にする (= でつなぐとファイル名と読まれ、普段の設定で起動する)', () => {
+        const app = APPS.find((a) => a.id === 'elecxide');
+        expect(app.args('C:\\tmp\\profile', 'C:\\tmp\\file.txt')).toEqual(['--config-dir', 'C:\\tmp\\profile', 'C:\\tmp\\file.txt']);
+    });
 });
 
 describe('renderMarkdown', () => {
@@ -169,5 +174,18 @@ describe('renderMarkdown', () => {
     it('表の行の数は ROWS と同じ', () => {
         const rows = md.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| 指標'));
         expect(rows).toHaveLength(ROWS.length);
+    });
+});
+
+describe('題材の行', () => {
+    it('何行送っても、測る帯の見た目が変わる (1 画面の行数はエディタごとに違う)', () => {
+        for (const opts of [{}, { head: 'PASTED', words: ['mike', 'november', 'oscar', 'papa', 'quebec', 'romeo', 'sierra', 'tango', 'uniform', 'victor', 'whiskey', 'zulu'] }]) {
+            // 行番号は帯の外にあるので、除いて比べる
+            const body = textOf(40_000, opts).trimEnd().split('\n').map((l) => l.split(' ').slice(2).join(' '));
+            for (let shift = 1; shift <= 200; shift++) {
+                const same = body.slice(0, 30).filter((l, i) => l === body[i + shift]).length;
+                expect(same, `${shift} 行`).toBeLessThan(3);
+            }
+        }
     });
 });

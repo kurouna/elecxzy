@@ -2,7 +2,7 @@
   "name": "elecxzy-benchmark",
   "private": true,
   "type": "module",
-  "description": "Compare the installed elecxzy with VS Code, Zed and Emacs (Windows only). See compare/README.md.",
+  "description": "Compare the installed elecxzy and elecxide with VS Code, Zed and Emacs (Windows only). See compare/README.md.",
   "scripts": {
     "bench:compare": "node compare/compare.mjs",
     "test": "vitest run"
