@@ -309,7 +309,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 
 > The base conversions read `0x` / `0b` / `0o` as well, so hexadecimal to binary takes one step. Decimals, identifiers such as `utf8`, thousands separators and integers beyond 2^53 are left untouched, and the whole rewrite is a single undo step. / 基数変換は `0x` / `0b` / `0o` も読むので、16 進から 2 進も一度で通ります。小数・`utf8` のような識別子・3 桁区切り・2^53 を超える整数には触れません。書き換え全体は 1 回の undo で戻ります。
 
-> The aggregates cover the basic spreadsheet functions — sum, average, median, max, min, count, product, variance, standard deviation and mode. Every one of them takes a prefix argument to insert its value at point, and reads a rectangular selection as a single column of a table. / 集計コマンドは、表計算の基本的な関数（合計・平均・中央値・最大・最小・個数・積・分散・標準偏差・最頻値）をひととおり備えています。いずれも前置引数でカーソル位置に値を挿入でき、矩形選択なら表の 1 列として読みます。
+> The aggregates cover the basic spreadsheet functions — sum, average, median, max, min, count, product, variance, standard deviation and mode. Every one of them takes a prefix argument to insert its value at point, and reads a rectangular selection as a single column of a table. In the region, `0xFF`, `0b1010` and `0o17` count as one number each, and digits inside a name such as `sha256` are not counted. / 集計コマンドは、表計算の基本的な関数（合計・平均・中央値・最大・最小・個数・積・分散・標準偏差・最頻値）をひととおり備えています。いずれも前置引数でカーソル位置に値を挿入でき、矩形選択なら表の 1 列として読みます。範囲の中の `0xFF`・`0b1010`・`0o17` はそれぞれ 1 つの数として読み、`sha256` のような名前の中の数字は数えません。
 
 **Rewriting the numbers in the region / 選択範囲の数値を書き換える**
 
@@ -352,7 +352,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 
 | Keys / キー | Command / コマンド | Description (English) | 説明 (日本語) |
 |:---|:---|:---|:---|
-| `M-x` | `calc-exact-region` | Add up the selected fractions and decimals exactly, with no floating point at any step | 選択範囲の分数・小数を、浮動小数を一切通さずに厳密に合計します |
+| `M-x` | `calc-exact-region` | Add up the selected numbers exactly, fractions included, with no floating point at any step | 選択範囲の数値を、分数も含めて、浮動小数を一切通さずに厳密に合計します |
 | `M-x` | `calc-identify-region` | Look for a closed form matching the first selected decimal, such as `pi^2/6` or `phi` | 先頭の小数に当てはまる閉じた形（`pi^2/6`、`phi` など）を探します |
 | `M-x` | `calc-continued-fraction-region` | Expand the first selected number as a continued fraction, with its best convergent | 先頭の数を連分数に展開し、最良の収束分数も表示します |
 | `M-x` | `calc-number-theory-region` | List the factorization, divisor count and sum, totient and Moebius value of each whole number in `*Calc Number Theory*` | 各整数の素因数分解・約数の個数と和・オイラー φ・メビウス μ を `*Calc Number Theory*` に一覧します |
@@ -360,7 +360,7 @@ Every command **elecxzy** offers, grouped by topic. Most commands run by pressin
 | `M-x` | `calc-binomial-region` | Show the exact binomial coefficient of the two selected numbers, beyond what a double can hold | 選択した 2 数の二項係数を、double で表せない桁も含めて厳密に表示します |
 | `M-x` | `calc-mod-region` | Replace the selected whole numbers with their least non-negative residues for a modulus asked in the minibuffer | ミニバッファで尋ねた法で、各整数を最小非負剰余に書き換えます |
 
-> `calc-exact-region` reads `1/2` as one number, not as one divided by two, so `1/3` three times comes to exactly `1`. `calc-identify-region` stays silent when nothing matches rather than inventing a formula, and `calc-mod-region` gives `2` for -7 mod 3, not the `-1` that a machine remainder would. / `calc-exact-region` は `1/2` を 1 つの数として読むので、`1/3` を 3 つ足すとちょうど `1` になります。`calc-identify-region` は当てはまるものが無ければ式をひねり出さずに黙り、`calc-mod-region` は -7 mod 3 を（計算機の剰余が返す `-1` ではなく）`2` とします。
+> `calc-exact-region` reads `1/2` as one number, not as one divided by two, so `1/3` three times comes to exactly `1`. It also reads `3百万`, `1e3` and `0xFF`; dates such as `2026/09/06` are left out. `calc-identify-region` stays silent when nothing matches rather than inventing a formula, and `calc-mod-region` gives `2` for -7 mod 3, not the `-1` that a machine remainder would; integers beyond 2^53 are left untouched. / `calc-exact-region` は `1/2` を 1 つの数として読むので、`1/3` を 3 つ足すとちょうど `1` になります。`3百万`・`1e3`・`0xFF` も読み、`2026/09/06` のような日付は数えません。`calc-identify-region` は当てはまるものが無ければ式をひねり出さずに黙り、`calc-mod-region` は -7 mod 3 を（計算機の剰余が返す `-1` ではなく）`2` とします。2^53 を超える整数は書き換えません。
 
 **Expression syntax / 式の書き方**
 
